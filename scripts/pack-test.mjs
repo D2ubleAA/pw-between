@@ -105,7 +105,13 @@ test('installed fixture',async({page,between},info)=>{
       },
     }),
   );
-  run(dir, 'node_modules/typescript/bin/tsc', '-p', 'tsconfig.json');
+  const checkTypes = (...options) =>
+    run(dir, 'node_modules/typescript/bin/tsc', '-p', 'tsconfig.json', ...options);
+  checkTypes();
+  checkTypes('--moduleResolution', 'bundler', '--module', 'preserve');
+  if (typescript.startsWith('5.')) {
+    checkTypes('--moduleResolution', 'node10', '--module', 'commonjs');
+  }
   run(dir, 'node_modules/@playwright/test/cli.js', 'test', '--workers=1', '--reporter=list');
   run(
     dir,

@@ -12,7 +12,7 @@ npm run format:check
 
 `npm test` builds both module formats, checks TypeScript and runs the unit and browser tests with zero retries. To investigate one regression after building, use `npx playwright test tests/session.spec.ts --project=chromium --workers=1`. Run `npx playwright show-report` to inspect failures.
 
-`npm run test:pack` packs the built files and installs the archive in an isolated temporary project. It checks the public exports, declaration files, CLI, attachments, the example spec and the expected failure and fix in the README. Run `npm run build` first if you changed the source. Set `PW_VERSION` to test another supported version after installing its matching browser.
+`npm run test:pack` packs the built files and installs the archive in an isolated temporary project. It checks the public exports, declaration files, CLI, attachments, the example spec and the expected failure and fix in the README. Type checks exercise NodeNext and bundler resolution, plus legacy Node resolution with TypeScript 5.9. Run `npm run build` first if you changed the source. Set `PW_VERSION` to test another supported version after installing its matching browser.
 
 ## Where to make changes
 
