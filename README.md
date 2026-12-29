@@ -3,7 +3,7 @@
 [![Version](https://img.shields.io/npm/v/pw-between.svg?label=version&color=2563eb)](https://www.npmjs.com/package/pw-between)
 [![Monthly npm downloads](https://img.shields.io/npm/dm/pw-between.svg?label=downloads&color=0f766e)](https://www.npmjs.com/package/pw-between)
 [![Tests](https://img.shields.io/github/actions/workflow/status/D2ubleAA/pw-between/test.yml?branch=main&label=tests)](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml)
-[![ISC license](https://img.shields.io/npm/l/pw-between.svg?label=license&color=6554c0)](https://github.com/D2ubleAA/pw-between/blob/main/LICENSE)
+[![ISC license](https://img.shields.io/npm/l/pw-between.svg?label=license&color=6554c0&style=flat)](https://github.com/D2ubleAA/pw-between/blob/main/LICENSE)
 
 **Catch the UI bugs that disappear before your next Playwright assertion.**
 
