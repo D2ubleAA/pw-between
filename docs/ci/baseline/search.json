@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "name": "Archive search",
+  "status": "passed",
+  "durationMs": 86.2,
+  "stats": {
+    "samples": 13,
+    "frames": 5,
+    "mutationBatches": 3,
+    "mutations": 3,
+    "events": 1,
+    "longestFrameGapMs": 17.1,
+    "hidden": false
+  },
+  "rules": [
+    {
+      "kind": "never",
+      "label": "No visible empty state",
+      "severity": "error",
+      "minMs": 0,
+      "minFrames": 1,
+      "episodes": [],
+      "violations": 0,
+      "observations": 0,
+      "omitted": 0,
+      "steps": []
+    },
+    {
+      "kind": "never",
+      "label": "No premature empty node",
+      "severity": "warning",
+      "minMs": 0,
+      "minFrames": 0,
+      "episodes": [],
+      "violations": 0,
+      "observations": 0,
+      "omitted": 0,
+      "steps": []
+    }
+  ],
+  "marks": [
+    {
+      "label": "Submit search",
+      "atMs": 1.9
+    },
+    {
+      "label": "32 results confirmed",
+      "atMs": 84.6
+    }
+  ],
+  "notes": [],
+  "shadowDom": "open",
+  "trace": {
+    "id": "2353d526-02e4-47f8-872f-b2abf6e0f57d",
+    "emitted": 0,
+    "skipped": 0,
+    "markers": []
+  }
+}

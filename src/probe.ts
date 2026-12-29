@@ -19,10 +19,67 @@ export function install(config: ProbeOptions): Probe {
   const now = () => round(performance.now() - started);
   const matches = new Map<string, Element[]>();
   const rendered = new Map<Element, boolean>();
+  // Do not patch attachShadow. A host can gain a root without a document mutation,
+  // so discover open roots on frame, mark and boundary samples as well.
+  const deep = config.shadowDom === 'open';
+  const roots = new Map<ShadowRoot, MutationObserver>();
+  const observerOptions = { subtree: true, attributes: true, childList: true, characterData: true };
+  function refreshRoots() {
+    const connected = new Set<ShadowRoot>();
+    const pending: Array<Document | ShadowRoot> = [document];
+    for (const scope of pending) {
+      for (const node of scope.querySelectorAll('*')) {
+        const root = node.shadowRoot;
+        if (!(root instanceof ShadowRoot)) continue;
+        connected.add(root);
+        pending.push(root);
+        if (roots.has(root)) continue;
+        const listener = new MutationObserver(record);
+        listener.observe(root, observerOptions);
+        roots.set(root, listener);
+        for (const type of events) root.addEventListener(type, localEvent, true);
+      }
+    }
+    for (const root of roots.keys()) if (!connected.has(root)) disconnect(root);
+  }
+  function disconnect(root: ShadowRoot) {
+    roots.get(root)?.disconnect();
+    for (const type of events) root.removeEventListener(type, localEvent, true);
+    roots.delete(root);
+  }
+  function parent(el: Element): Element | null {
+    if (!deep) return el.parentElement;
+    if (el.assignedSlot) return el.assignedSlot;
+    if (el.parentElement) return el.parentElement;
+    const root = el.getRootNode();
+    return root instanceof ShadowRoot ? root.host : null;
+  }
+  function isDisabled(el: Element) {
+    if (!deep)
+      return (
+        el.matches(':disabled') ||
+        el.closest('[aria-disabled]')?.getAttribute('aria-disabled') === 'true'
+      );
+    if (el.matches(':disabled')) return true;
+    for (let node: Element | null = el; node; node = parent(node)) {
+      if (node.hasAttribute('aria-disabled')) return node.getAttribute('aria-disabled') === 'true';
+    }
+    return false;
+  }
+  function hasFocus(el: Element) {
+    if (!deep) return el.contains(document.activeElement);
+    let focus = document.activeElement;
+    while (focus?.shadowRoot?.activeElement) focus = focus.shadowRoot.activeElement;
+    for (let node = focus; node; node = parent(node)) if (node === el) return true;
+    return false;
+  }
   const query = (selector: string) => {
     let elements = matches.get(selector);
     if (!elements) {
       elements = Array.from(document.querySelectorAll(selector));
+      for (const root of roots.keys()) {
+        for (const el of root.querySelectorAll(selector)) elements.push(el);
+      }
       matches.set(selector, elements);
     }
     return elements;
@@ -38,7 +95,7 @@ export function install(config: ProbeOptions): Probe {
         rect.top < innerHeight &&
         rect.right > 0 &&
         rect.bottom > 0;
-      for (let current: Element | null = el; yes && current; current = current.parentElement) {
+      for (let current: Element | null = el; yes && current; current = parent(current)) {
         if (Number(getComputedStyle(current).opacity) === 0) yes = false;
       }
     }
@@ -62,17 +119,10 @@ export function install(config: ProbeOptions): Probe {
       case 'disabled':
         return () => {
           const nodes = query(c.selector);
-          return (
-            nodes.length > 0 &&
-            nodes.every(
-              (el) =>
-                el.matches(':disabled') ||
-                el.closest('[aria-disabled]')?.getAttribute('aria-disabled') === 'true',
-            )
-          );
+          return nodes.length > 0 && nodes.every(isDisabled);
         };
       case 'focus':
-        return () => query(c.selector).some((el) => el.contains(document.activeElement));
+        return () => query(c.selector).some(hasFocus);
       case 'attribute':
         return () =>
           query(c.selector).some((el) =>
@@ -127,6 +177,20 @@ export function install(config: ProbeOptions): Probe {
     marks: [],
     notes: [],
   };
+  if (deep) report.shadowDom = 'open';
+  if (config.visibility === 'layout') report.visibility = 'layout';
+  if (config.traceId) report.trace = { id: config.traceId, emitted: 0, skipped: 0, markers: [] };
+  function emit(suffix: string) {
+    const trace = report.trace;
+    if (!trace) return;
+    const marker = 'pw-between:' + trace.id + ':' + suffix;
+    try {
+      console.debug(marker);
+      return marker;
+    } catch {
+      return;
+    }
+  }
   const checks = config.rules.map((rule, i) => {
     const ordered = rule.kind === 'sequence';
     const layout =
@@ -181,6 +245,18 @@ export function install(config: ProbeOptions): Probe {
       ) {
         active.qualified = true;
         result.violations++;
+        if (report.trace) {
+          const trace = report.trace;
+          const marker =
+            trace.emitted + trace.skipped < 256
+              ? emit('r' + (i + 1) + '-v' + result.violations)
+              : undefined;
+          if (marker) {
+            active.trace = { marker, atMs: time };
+            trace.emitted++;
+            trace.markers.push({ rule: i + 1, violation: result.violations, atMs: time });
+          } else trace.skipped++;
+        }
         wake(time);
       }
       if (!bad || src === 'end') {
@@ -239,6 +315,7 @@ export function install(config: ProbeOptions): Probe {
     if (document.hidden) stats.hidden = true;
     matches.clear();
     rendered.clear();
+    if (deep) refreshRoots();
     for (const check of checks) check(time, src);
     matches.clear();
     rendered.clear();
@@ -252,6 +329,10 @@ export function install(config: ProbeOptions): Probe {
   const observer = new MutationObserver(record);
   const events = ['focusin', 'input', 'change', 'toggle', 'visibilitychange'];
   const event = () => sample('event');
+  // Composed events are already captured on document.
+  const localEvent = (e: Event) => {
+    if (!e.composed) sample('event');
+  };
   function tick() {
     if (!stopped) {
       sample('frame');
@@ -259,13 +340,14 @@ export function install(config: ProbeOptions): Probe {
     }
   }
   started = performance.now();
-  sample('start');
-  observer.observe(document, {
-    subtree: true,
-    attributes: true,
-    childList: true,
-    characterData: true,
-  });
+  emit('start');
+  try {
+    sample('start');
+  } catch (error) {
+    for (const root of roots.keys()) disconnect(root);
+    throw error;
+  }
+  observer.observe(document, observerOptions);
   for (const type of events) document.addEventListener(type, event, true);
   raf = requestAnimationFrame(tick);
   return {
@@ -281,7 +363,13 @@ export function install(config: ProbeOptions): Probe {
       if (stopped) return report;
       try {
         record(observer.takeRecords());
+        for (const listener of roots.values()) record(listener.takeRecords());
         sample('end');
+        emit('end');
+        if (report.trace?.skipped)
+          report.notes.push(
+            'Some trace markers were skipped. Check the console and marker budget.',
+          );
         report.durationMs = now();
         if (report.rules.some((r) => r.violations > 0 && r.severity === 'error'))
           report.status = 'failed';
@@ -307,6 +395,7 @@ export function install(config: ProbeOptions): Probe {
         stopped = true;
         cancelAnimationFrame(raf);
         observer.disconnect();
+        for (const root of roots.keys()) disconnect(root);
         for (const type of events) document.removeEventListener(type, event, true);
         wake(null);
       }

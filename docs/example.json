@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "name": "Archive search · bug",
   "status": "failed",
-  "durationMs": 414.7,
+  "durationMs": 419,
   "stats": {
-    "samples": 34,
+    "samples": 38,
     "frames": 25,
-    "mutationBatches": 4,
-    "mutations": 61,
+    "mutationBatches": 8,
+    "mutations": 67,
     "events": 1,
-    "longestFrameGapMs": 17.9,
+    "longestFrameGapMs": 18.1,
     "hidden": false
   },
   "rules": [
@@ -22,14 +22,14 @@
       "episodes": [
         {
           "reason": "predicate",
-          "startMs": 41.8,
-          "endMs": 382.7,
-          "durationMs": 340.9,
+          "startMs": 57.8,
+          "endMs": 391.5,
+          "durationMs": 333.7,
           "startSource": "mutation",
           "endSource": "mutation",
           "qualified": true,
-          "frames": 20,
-          "samples": 21
+          "frames": 19,
+          "samples": 25
         }
       ],
       "violations": 1,
@@ -48,25 +48,25 @@
       "observations": 0,
       "omitted": 0,
       "steps": [
-        31.2,
-        391.8
+        55.2,
+        393
       ]
     }
   ],
   "marks": [
     {
       "label": "Request sent",
-      "atMs": 33.9
+      "atMs": 59.5
     },
     {
       "label": "Final assertion passed",
-      "atMs": 414
+      "atMs": 418.5
     }
   ],
   "notes": [],
   "capture": {
-    "requestedAtMs": 59.5,
-    "completedAtMs": 89.3,
+    "requestedAtMs": 75.8,
+    "completedAtMs": 110.5,
     "outcome": "saved"
   }
 }

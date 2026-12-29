@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { attribute, neverVisible, observe } from '../dist/index.js';
 
 const require = createRequire(import.meta.url);
+const shadow = process.argv.includes('--shadow');
+const prefix = shadow ? 'shadow-' : '';
 const repeats = Number(process.env.REPEATS ?? 20);
 if (!Number.isSafeInteger(repeats) || repeats < 1 || repeats > 500)
   throw new Error('REPEATS must be between 1 and 500');
@@ -15,6 +17,7 @@ const data = {
   system: platform() + ' ' + arch(),
   node: process.version,
   repeats,
+  scope: shadow ? 'two nested open roots' : 'document',
   engines: [],
 };
 const rules = [
@@ -33,6 +36,16 @@ for (const engine of [chromium, firefox, webkit]) {
     await page.setContent(
       '<main aria-busy="false"><p id="empty" hidden>No results</p><p id="results">32 results</p></main>',
     );
+    if (shadow)
+      await page.evaluate(() => {
+        const main = document.querySelector('main');
+        const host = document.createElement('search-results');
+        const inner = host
+          .attachShadow({ mode: 'open' })
+          .appendChild(document.createElement('result-list'));
+        inner.attachShadow({ mode: 'open' }).append(...main.children);
+        main.append(host);
+      });
     const entry = { engine: engine.name(), version: browser.version(), trials: [] };
     for (let round = 0; round < repeats; round++) {
       // Cycle scenario order and offset relative to rAF. Never use detection
@@ -41,40 +54,47 @@ for (const engine of [chromium, firefox, webkit]) {
         const scenario = scenarios[(round + i) % scenarios.length];
         const offset = (round * 7) % 17;
         let actual;
-        const report = await observe(page, { name: 'Search', rules }, async () => {
-          actual = await page.evaluate(
-            async ({ scenario, offset }) => {
-              const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-              const main = document.querySelector('main');
-              const empty = document.querySelector('#empty');
-              const results = document.querySelector('#results');
-              empty.hidden = true;
-              results.hidden = true;
-              main.setAttribute('aria-busy', 'true');
-              await new Promise((resolve) => requestAnimationFrame(resolve));
-              await delay(offset);
-              const bug =
-                typeof scenario === 'number' ||
-                scenario === 'same-task' ||
-                scenario === 'microtask';
-              const start = performance.now();
-              if (bug) empty.hidden = false;
-              if (scenario === 'microtask') await Promise.resolve();
-              else if (scenario !== 'same-task') await delay(bug ? scenario : 32);
-              main.setAttribute('aria-busy', 'false');
-              empty.hidden = scenario !== 'valid-empty';
-              results.hidden = !empty.hidden;
-              const elapsed = performance.now() - start;
-              await new Promise((resolve) => requestAnimationFrame(resolve));
-              return Math.round(elapsed * 100) / 100;
-            },
-            { scenario, offset },
-          );
-          await expect(
-            page.locator(scenario === 'valid-empty' ? '#empty' : '#results'),
-          ).toBeVisible();
-          await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false');
-        });
+        const report = await observe(
+          page,
+          { name: 'Search', rules, ...(shadow ? { shadowDom: 'open' } : {}) },
+          async () => {
+            actual = await page.evaluate(
+              async ({ scenario, offset }) => {
+                const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+                const main = document.querySelector('main');
+                const root =
+                  document.querySelector('search-results')?.shadowRoot.querySelector('result-list')
+                    .shadowRoot ?? document;
+                const empty = root.querySelector('#empty');
+                const results = root.querySelector('#results');
+                empty.hidden = true;
+                results.hidden = true;
+                main.setAttribute('aria-busy', 'true');
+                await new Promise((resolve) => requestAnimationFrame(resolve));
+                await delay(offset);
+                const bug =
+                  typeof scenario === 'number' ||
+                  scenario === 'same-task' ||
+                  scenario === 'microtask';
+                const start = performance.now();
+                if (bug) empty.hidden = false;
+                if (scenario === 'microtask') await Promise.resolve();
+                else if (scenario !== 'same-task') await delay(bug ? scenario : 32);
+                main.setAttribute('aria-busy', 'false');
+                empty.hidden = scenario !== 'valid-empty';
+                results.hidden = !empty.hidden;
+                const elapsed = performance.now() - start;
+                await new Promise((resolve) => requestAnimationFrame(resolve));
+                return Math.round(elapsed * 100) / 100;
+              },
+              { scenario, offset },
+            );
+            await expect(
+              page.locator(scenario === 'valid-empty' ? '#empty' : '#results'),
+            ).toBeVisible();
+            await expect(page.locator('main')).toHaveAttribute('aria-busy', 'false');
+          },
+        );
         const [frame, sample] = report.rules;
         if (report.status === 'incomplete') throw new Error('Incomplete benchmark run');
         entry.trials.push({
@@ -119,5 +139,5 @@ for (const engine of data.engines) {
   }
 }
 console.log(table.join('\n'));
-await writeFile('artifacts/measurements.json', JSON.stringify(data, null, 2) + '\n');
-await writeFile('artifacts/table.md', table.join('\n') + '\n');
+await writeFile('artifacts/' + prefix + 'measurements.json', JSON.stringify(data, null, 2) + '\n');
+await writeFile('artifacts/' + prefix + 'table.md', table.join('\n') + '\n');

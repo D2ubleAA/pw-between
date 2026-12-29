@@ -1,0 +1,40 @@
+{
+  "id": "32058607-4af5-4238-9b5d-f00bee0102a2",
+  "name": "Archive search",
+  "status": "matched",
+  "startTime": 616.705,
+  "endTime": 737.538,
+  "skipped": 0,
+  "matches": [
+    {
+      "marker": "pw-between:32058607-4af5-4238-9b5d-f00bee0102a2:r2-v1",
+      "rule": "No premature empty node",
+      "violation": 1,
+      "atMs": 26.3,
+      "traceTime": 643.397,
+      "actions": [
+        {
+          "callId": "kioo@57",
+          "api": "Frame.click",
+          "startTime": 618.71,
+          "endTime": 644.111
+        }
+      ]
+    },
+    {
+      "marker": "pw-between:32058607-4af5-4238-9b5d-f00bee0102a2:r1-v1",
+      "rule": "No visible empty state",
+      "violation": 1,
+      "atMs": 40.3,
+      "traceTime": 657.056,
+      "actions": [
+        {
+          "callId": "kioo@59",
+          "api": "Frame.expect",
+          "startTime": 645.151,
+          "endTime": 734.049
+        }
+      ]
+    }
+  ]
+}

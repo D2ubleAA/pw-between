@@ -147,6 +147,11 @@ export function normalize(o: Options): ProbeOptions {
     number(o.maxFrameGapMs);
     check(o.maxFrameGapMs > 0, 'frame gap budget must be positive');
   }
+  check(
+    o.shadowDom === undefined || o.shadowDom === 'off' || o.shadowDom === 'open',
+    'invalid shadow DOM mode',
+  );
+  check(o.trace === undefined || typeof o.trace === 'boolean', 'invalid trace option');
   const visibility = o.visibility ?? 'viewport';
   check(['viewport', 'layout'].includes(visibility), 'invalid visibility');
   check(['off', 'on-violation'].includes(o.capture ?? 'off'), 'invalid capture mode');
@@ -159,6 +164,7 @@ export function normalize(o: Options): ProbeOptions {
     rules: o.rules,
     visibility,
     maxEpisodes,
+    ...(o.shadowDom === 'open' ? { shadowDom: o.shadowDom } : {}),
     ...(o.maxFrameGapMs === undefined ? {} : { maxFrameGapMs: o.maxFrameGapMs }),
   };
 }

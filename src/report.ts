@@ -54,7 +54,71 @@ function validRule(r: RuleResult, duration: number) {
     r.steps.every((t) => t === null || (finite(t) && t <= duration))
   );
 }
-function validate(r: Report) {
+function validTrace(r: Report) {
+  const id = r.trace?.id;
+  if (
+    r.trace !== undefined &&
+    (!r.trace ||
+      typeof id !== 'string' ||
+      !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id) ||
+      !integer(r.trace.emitted) ||
+      r.trace.emitted > 256 ||
+      !integer(r.trace.skipped))
+  )
+    return false;
+  const markers = new Map<string, number>();
+  if (r.trace) {
+    if (!Array.isArray(r.trace.markers) || r.trace.markers.length !== r.trace.emitted) return false;
+    for (const m of r.trace.markers) {
+      if (
+        !m ||
+        !integer(m.rule) ||
+        m.rule < 1 ||
+        m.rule > r.rules.length ||
+        !integer(m.violation) ||
+        m.violation < 1 ||
+        m.violation > r.rules[m.rule - 1]!.violations ||
+        !finite(m.atMs) ||
+        m.atMs > r.durationMs
+      )
+        return false;
+      const key = 'pw-between:' + id + ':r' + m.rule + '-v' + m.violation;
+      if (markers.has(key)) return false;
+      markers.set(key, m.atMs);
+    }
+  }
+  const seen = new Set<string>();
+  let total = 0;
+  for (const [index, rule] of r.rules.entries()) {
+    total += rule.violations;
+    for (const e of rule.episodes) {
+      if (e.trace === undefined) continue;
+      if (
+        !id ||
+        !e.qualified ||
+        !e.trace ||
+        !finite(e.trace.atMs) ||
+        e.trace.atMs < e.startMs ||
+        e.trace.atMs > e.endMs
+      )
+        return false;
+      const key = e.trace.marker;
+      const prefix = 'pw-between:' + id + ':r' + (index + 1) + '-v';
+      if (
+        typeof key !== 'string' ||
+        !key.startsWith(prefix) ||
+        seen.has(key) ||
+        markers.get(key) !== e.trace.atMs
+      )
+        return false;
+      const n = key.slice(prefix.length);
+      if (!/^[1-9]\d*$/.test(n) || Number(n) > rule.violations) return false;
+      seen.add(key);
+    }
+  }
+  return !r.trace || (seen.size <= r.trace.emitted && r.trace.emitted + r.trace.skipped === total);
+}
+export function validate(r: Report) {
   const s = r?.stats;
   if (
     !r ||
@@ -72,6 +136,9 @@ function validate(r: Report) {
     !r.marks.every((m) => m && string(m.label) && finite(m.atMs) && m.atMs <= r.durationMs) ||
     !Array.isArray(r.rules) ||
     !r.rules.every((rule) => validRule(rule, r.durationMs)) ||
+    !validTrace(r) ||
+    (r.visibility !== undefined && r.visibility !== 'layout') ||
+    (r.shadowDom !== undefined && r.shadowDom !== 'open') ||
     (r.status !== 'incomplete' &&
       (!r.rules.length ||
         s.samples < 2 ||
@@ -95,7 +162,7 @@ function quantity(n: number, noun: string) {
   return n + ' ' + noun + (n === 1 ? '' : 's');
 }
 const ms = (n: number) => n.toFixed(1) + ' ms';
-function safe(value: string) {
+export function safe(value: string) {
   return value.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, ' ');
 }
 export function formatReport(report: Report) {
@@ -113,10 +180,14 @@ export function formatReport(report: Report) {
           : ''),
     );
   }
+  if (r.trace)
+    summary.push(
+      '  Trace  pw-between:' + r.trace.id + '  ·  ' + quantity(r.trace.emitted, 'marker'),
+    );
   return [...summary, ...r.notes.map((n) => '  ' + safe(n))].join('\n');
 }
 
-function esc(value: string) {
+export function esc(value: string) {
   return safe(value).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
@@ -148,7 +219,7 @@ export function renderHtml(report: Report) {
       const details = rule.episodes
         .map(
           (e) =>
-            `<tr><td>+${ms(e.startMs)} → +${ms(e.endMs)}</td><td>${ms(e.durationMs)}</td><td>${e.samples} / ${e.frames}</td><td>${e.startSource} → ${e.endSource}</td><td>${e.qualified ? e.reason : 'below threshold'}</td></tr>`,
+            `<tr><td>+${ms(e.startMs)} → +${ms(e.endMs)}</td><td>${ms(e.durationMs)}</td><td>${e.samples} / ${e.frames}</td><td>${e.startSource} → ${e.endSource}</td><td>${e.qualified ? e.reason : 'below threshold'}${e.trace ? `<br><code>${esc(e.trace.marker)} · +${ms(e.trace.atMs)}</code>` : ''}</td></tr>`,
         )
         .join('');
       return `<details ${rule.violations ? 'open' : ''}><summary><span class="num">${(index + 1).toString().padStart(2, '0')}</span>
@@ -176,7 +247,7 @@ header{justify-content:space-between;font:600 16px monospace} .logo{color:#17685
 .status,.result{font:600 12px monospace;border-radius:6px;padding:6px 10px;text-transform:uppercase}
 .error,.failed{color:#a12720;background:#ffe4dd}.ok,.passed{background:#d6f5e9;color:#115743}.warning,.incomplete{color:#804608;background:#fff0c8}
 h1{font-size:clamp(28px,5vw,56px);letter-spacing:-.04em;margin:28px 0 0;overflow-wrap:anywhere;line-height:1.13}
-p,.num,.detail,footer{color:#4b625b}h2{font-size:20px;margin:0}section{justify-content:space-between;margin:32px 0 14px}
+code,.note{overflow-wrap:anywhere}p,.num,.detail,footer{color:#4b625b}h2{font-size:20px;margin:0}section{justify-content:space-between;margin:32px 0 14px}
 .metrics,article{background:white;border:1px solid #dce5df;border-radius:14px;overflow:hidden}.metrics{margin-top:24px;padding:22px;gap:18px}
 .metrics div{flex:1 1 155px;font-size:13px;color:#526960}.metrics strong{color:#1c342d;display:block;font:600 26px monospace;letter-spacing:-.04em}
 summary{cursor:pointer;padding:18px 22px;list-style:none}summary b{flex:1;overflow-wrap:anywhere}
@@ -194,6 +265,9 @@ footer{font-size:13px;margin:26px 0}footer p{margin:6px 0}.note{border-left:3px 
 <header><span class="logo"><strong>[·]</strong> pw-between</span><span class="status ${r.status}">${r.status}</span></header>
 <h1>${esc(r.name)}</h1>
 <p>${quantity(r.rules.length, 'rule')} · ${quantity(total, 'violation')} · ${quantity(r.stats.samples, 'sample')} · ${quantity(r.stats.mutations, 'DOM mutation')}</p>
+${r.trace ? `<p class="note">Trace Viewer · Console <code>pw-between:${esc(r.trace.id)}</code> · ${quantity(r.trace.emitted, 'marker')} · ${r.trace.skipped} skipped</p>` : ''}
+${r.shadowDom ? '<p>Includes open shadow roots</p>' : ''}
+${r.visibility ? '<p>Layout visibility mode</p>' : ''}
 <div class="metrics">${metrics.map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`).join('')}</div>
 <section><h2>Transition timeline</h2><div class="legend"><i style="background:#d94336"></i>Error <i style="background:#d9951f"></i>Warning <i class="ignored"></i>Below threshold <i style="background:#16715b"></i>Step</div></section>
 <p class="num">0 ms <span style="float:right">${ms(r.durationMs)}</span></p>

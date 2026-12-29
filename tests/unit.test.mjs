@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { linkSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, linkSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -23,6 +23,10 @@ import {
   formatReport,
   renderHtml,
   BetweenError,
+  compareReports,
+  formatComparison,
+  renderComparisonHtml,
+  correlateTrace,
 } from 'pw-between';
 
 const base = { name: 'Search', rules: [never(visible('div'))] };
@@ -62,6 +66,9 @@ const cases = [
   ['unbounded time', rule({ minMs: Infinity })],
   ['not a number', rule({ minMs: NaN })],
   ['invalid guard', rule({ when: { kind: 'none' } })],
+  ['invalid shadow mode', { ...base, shadowDom: 'closed' }],
+  ['invalid shadow boolean', { ...base, shadowDom: true }],
+  ['invalid trace mode', { ...base, trace: 'on' }],
   ['visibility mode', { ...base, visibility: 'css' }],
   ['negative frame budget', { ...base, maxFrameGapMs: -1 }],
   ['zero frame budget', { ...base, maxFrameGapMs: 0 }],
@@ -157,6 +164,10 @@ for (const [name, mutate] of [
   ['invalid threshold', (r) => (r.rules[0].minFrames = 12)],
   ['unsafe episode evidence', (r) => (r.rules[0].episodes[0].reason = '<script>')],
   ['invalid screenshot', (r) => (r.capture = { outcome: 'unsure' })],
+  ['invalid visibility', (r) => (r.visibility = 'invisible')],
+  ['invalid scope', (r) => (r.shadowDom = 'invalid')],
+  ['invalid trace id', (r) => (r.trace = { id: 1 })],
+  ['missing marker', (r) => (r.rules[0].episodes[0].trace = { marker: 'not-a-marker', atMs: 10 })],
   ['invalid notes', (r) => (r.notes = [true])],
 ]) {
   test('reject malformed report · ' + name, () => {
@@ -236,4 +247,190 @@ test('CLI · interactive demo, help and version', (t) => {
     exec('--version').stdout.trim(),
     JSON.parse(readFileSync('package.json', 'utf8')).version,
   );
+});
+
+const traced = structuredClone(failure);
+const id = 'de81ad54-0b11-4837-8793-9197dac77dbb';
+traced.trace = { id, emitted: 1, skipped: 0, markers: [{ rule: 1, violation: 1, atMs: 24 }] };
+traced.rules[0].episodes[0].trace = { marker: 'pw-between:' + id + ':r1-v1', atMs: 24 };
+for (const [name, mutate] of [
+  ['wrong key', (r) => (r.rules[0].episodes[0].trace.marker += 'z')],
+  ['wrong time', (r) => (r.rules[0].episodes[0].trace.atMs = 25)],
+  [
+    'outside the episode',
+    (r) => {
+      r.rules[0].episodes[0].trace.atMs = 5;
+      r.trace.markers[0].atMs = 5;
+    },
+  ],
+  ['unknown rule', (r) => (r.trace.markers[0].rule = 2)],
+  ['unknown violation', (r) => (r.trace.markers[0].violation = 7)],
+  ['inconsistent counts', (r) => (r.trace.skipped = 4)],
+  ['invalid boundary', (r) => (r.trace.markers[0].atMs = 500)],
+  [
+    'duplicate keys',
+    (r) => {
+      r.trace.markers.push(r.trace.markers[0]);
+      r.trace.emitted++;
+    },
+  ],
+  ['invalid id', (r) => (r.trace.id = '<img>')],
+  ['missing marker array', (r) => delete r.trace.markers],
+]) {
+  test('trace rejects ' + name, () => {
+    const r = structuredClone(traced);
+    mutate(r);
+    assert.throws(() => parseReport(JSON.stringify(r)), /Invalid/);
+  });
+}
+test('legacy trace-free reports have an actionable diagnostic', async () => {
+  await assert.rejects(correlateTrace(valid, 'none.zip'), /trace: true/);
+});
+test('a report can retain a marker after dropping its episode', () => {
+  const r = structuredClone(traced);
+  r.rules[0].episodes = [];
+  r.rules[0].omitted = 1;
+  assert.deepEqual(parseReport(JSON.stringify(r)), r);
+});
+test('0.1.0 reports compare with the current schema including capped observations', () => {
+  const old = parseReport(readFileSync('docs/example.json', 'utf8'));
+  const original = JSON.stringify(old);
+  const copy = structuredClone(old);
+  copy.rules.reverse();
+  for (const rule of copy.rules) {
+    rule.omitted += rule.episodes.length;
+    rule.episodes = [];
+  }
+  const result = compareReports(old, copy);
+  assert.equal(result.status, 'passed');
+  assert.equal(result.counts.unchanged, 2);
+  assert.equal(result.counts.timing, 1);
+  assert.equal(JSON.stringify(old), original);
+});
+test('comparison preserves per-rule changes even with equal totals', () => {
+  const a = { ...failure, rules: [failure.rules[0], { ...valid.rules[0], label: 'B' }] };
+  const b = { ...failure, rules: [{ ...failure.rules[0], label: 'B' }, valid.rules[0]] };
+  const c = compareReports(a, b);
+  assert.equal(c.counts.improvement, 1);
+  assert.equal(c.counts.regression, 1);
+  assert.equal(c.status, 'regressed');
+  assert.equal(c.rows[0].rule, 'B');
+  assert.match(formatComparison(c), /More errors/);
+});
+test('duration budget is optional, inclusive and independent of violation counts', () => {
+  const other = { ...valid, durationMs: 100.125 };
+  assert.equal(compareReports(valid, other).status, 'passed');
+  assert.equal(compareReports(valid, other, { maxDurationIncreaseMs: 0.125 }).status, 'passed');
+  assert.equal(compareReports(valid, other, { maxDurationIncreaseMs: 0.124 }).status, 'regressed');
+  assert.equal(compareReports(valid, other, { maxDurationIncreaseMs: 0 }).status, 'regressed');
+});
+test('warning gates are configurable', () => {
+  const a = structuredClone(valid),
+    b = structuredClone(failure);
+  a.rules[0].severity = b.rules[0].severity = 'warning';
+  b.status = 'passed';
+  const c = compareReports(a, b);
+  assert.equal(c.status, 'passed');
+  assert.equal(c.counts.advisory, 1);
+  assert.equal(compareReports(a, b, { failOnWarning: true }).status, 'regressed');
+});
+test('compare multiple runs with prototype-like names in either order', () => {
+  const a = { ...valid, name: '__proto__' },
+    b = { ...valid, name: 'constructor' };
+  assert.deepEqual(compareReports([a, b], [b, a]), compareReports([b, a], [a, b]));
+  assert.equal(compareReports(a, [a, b]).counts.added, 1);
+  assert.equal(compareReports(a, [a, { ...failure, name: 'New' }]).status, 'regressed');
+  assert.equal(compareReports([a, b], a).status, 'incomplete');
+});
+test('a new rule with errors is a regression and a missing rule loses coverage', () => {
+  const next = { ...failure, rules: [valid.rules[0], { ...failure.rules[0], label: 'New' }] };
+  assert.equal(compareReports(valid, next).status, 'regressed');
+  assert.equal(compareReports(next, valid).status, 'incomplete');
+});
+test('incomplete coverage has priority without hiding unrelated regressions', () => {
+  const lost = { ...valid, name: 'Lost', rules: [], status: 'incomplete' };
+  const result = compareReports([valid, { ...valid, name: 'Lost' }], [failure, lost]);
+  assert.equal(result.status, 'incomplete');
+  assert.equal(result.counts.regression, 1);
+  assert.equal(compareReports(lost, { ...valid, name: 'Lost' }).status, 'incomplete');
+});
+for (const [field, value] of [
+  ['minMs', 2],
+  ['minFrames', 3],
+  ['severity', 'warning'],
+  ['kind', 'always'],
+  ['steps', [0, 0]],
+]) {
+  test('comparison flags a changed ' + field, () => {
+    const b = structuredClone(valid);
+    b.rules[0][field] = value;
+    assert.equal(compareReports(valid, b).status, 'incomplete');
+  });
+}
+test('switching visibility mode makes a comparison incomplete', () => {
+  assert.equal(compareReports(valid, { ...valid, visibility: 'layout' }).status, 'incomplete');
+});
+test('opting into shadow roots changes the comparison scope', () => {
+  assert.equal(compareReports(valid, { ...valid, shadowDom: 'open' }).status, 'incomplete');
+});
+for (const [name, args] of [
+  ['empty baseline', [[], valid]],
+  ['empty current', [valid, []]],
+  ['duplicate observation', [[valid, valid], valid]],
+  ['duplicate rule labels', [valid, { ...valid, rules: [...valid.rules, ...valid.rules] }]],
+  ['negative duration', [valid, valid, { maxDurationIncreaseMs: -1 }]],
+  ['NaN budget', [valid, valid, { maxDurationIncreaseMs: NaN }]],
+  ['infinite budget', [valid, valid, { maxDurationIncreaseMs: Infinity }]],
+  ['invalid warning policy', [valid, valid, { failOnWarning: 1 }]],
+  ['malformed input', [valid, { ...valid, status: 'failed' }]],
+]) {
+  test('comparison rejects ' + name, () => assert.throws(() => compareReports(...args)));
+}
+test('comparison escapes HTML and terminal labels', () => {
+  const unsafe = '</td><script>alert(1)</script>\u001b[0m';
+  const comparison = compareReports({ ...valid, name: unsafe }, { ...failure, name: unsafe });
+  assert.doesNotMatch(formatComparison(comparison), /\u001b/);
+  const html = renderComparisonHtml(comparison);
+  assert.doesNotMatch(html, /<script>/);
+  assert.match(html, /&lt;script&gt;/);
+  assert.match(html, /default-src 'none'/);
+});
+test('CLI · compare supports text, JSON, HTML, duration policies and strict exit codes', (t) => {
+  const { exec, file } = run(t);
+  assert.equal(exec('compare', 'fail.json', 'fail.json').status, 0);
+  const result = exec('compare', 'pass.json', 'fail.json', '--format', 'json');
+  assert.equal(result.status, 1);
+  assert.equal(JSON.parse(result.stdout).counts.regression, 1);
+  assert.equal(exec('compare', 'fail.json', 'pass.json', '-o', 'result.html').status, 0);
+  assert.match(readFileSync(file('result.html'), 'utf8'), /Resolved/);
+  assert.equal(exec('compare', 'pass.json', 'fail.json', '-o', 'result.html').status, 2);
+  assert.equal(exec('compare', 'pass.json', 'fail.json', '-o', 'fail.json', '--force').status, 2);
+  assert.equal(exec('compare', 'pass.json', 'pass.json', '--format', 'xml').status, 2);
+  assert.equal(
+    exec('compare', 'pass.json', 'pass.json', '--max-duration-increase-ms', 'NaN').status,
+    2,
+  );
+  writeFileSync(file('slow.json'), JSON.stringify({ ...valid, durationMs: 130 }));
+  assert.equal(
+    exec('compare', 'pass.json', 'slow.json', '--max-duration-increase-ms', '29.99').status,
+    1,
+  );
+});
+test('CLI · nested folders are paired by observation names, fail on bad inputs and preserve evidence', (t) => {
+  const { exec, file } = run(t);
+  mkdirSync(file('before/nested'), { recursive: true });
+  mkdirSync(file('after'));
+  writeFileSync(file('before/nested/a.json'), JSON.stringify(valid));
+  writeFileSync(file('before/nested/a.log'), 'ignored');
+  assert.equal(exec('compare', 'before', 'after').status, 2);
+  writeFileSync(file('after/b.JSON'), JSON.stringify(failure));
+  assert.equal(exec('compare', 'before', 'after', '-o', 'summary.json').status, 1);
+  assert.equal(JSON.parse(readFileSync(file('summary.json'), 'utf8')).currentRuns, 1);
+  assert.equal(exec('compare', 'before', 'after', '-o', 'after/b.JSON', '--force').status, 2);
+  writeFileSync(file('after/duplicate.json'), JSON.stringify(failure));
+  assert.equal(exec('compare', 'before', 'after').status, 2);
+  writeFileSync(file('after/duplicate.json'), 'private DOM text');
+  const bad = exec('compare', 'before', 'after');
+  assert.equal(bad.status, 2);
+  assert.doesNotMatch(bad.stderr, /private DOM text/);
 });

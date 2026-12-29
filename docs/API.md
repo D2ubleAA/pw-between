@@ -68,6 +68,8 @@ Always stop a manual watch. Repeated stops share one result. Marks after stop re
 | --------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `name`          | Required     | Human-readable observation name. Also used for attachment filenames.                                                                                   |
 | `rules`         | Required     | Array of 1–128 rules. Labels must be unique within the observation.                                                                                    |
+| `shadowDom`     | `'off'`      | Set `'open'` to observe the document and nested open roots. Closed roots and other documents stay outside the scope.                                   |
+| `trace`         | `false`      | Emit opaque console markers at boundaries and qualification. Configure Playwright recording separately.                                                |
 | `visibility`    | `'viewport'` | Select `'layout'` to include offscreen and transparent elements with a positive visible box. See [Evidence](EVIDENCE.md).                              |
 | `maxEpisodes`   | `100`        | Keep 1–1000 detailed intervals per rule. Counts include omitted intervals.                                                                             |
 | `maxFrameGapMs` | Unset        | Positive budget. Zero frames or a larger gap makes the observation incomplete.                                                                         |
@@ -104,7 +106,7 @@ const rules = [
 
 ## Conditions
 
-Selectors use the target document's native `querySelectorAll` syntax. Matching nodes are resolved again for each sample. Conditions can match different elements in the same sample. Scope selectors carefully.
+Selectors use the target document's native `querySelectorAll` syntax. Matching nodes are resolved again for each sample. Conditions can match different elements in the same sample. Scope selectors carefully. With `shadowDom: 'open'`, each native selector runs independently inside each reachable open root. See [component and trace workflows](WORKFLOWS.md).
 
 | Helper                                                   | True when                                                                                                                                                                        |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,4 +132,15 @@ writeFileSync('timeline.html', renderHtml(report));
 
 `parseReport` accepts JSON text and checks the version, required fields and consistency of counts, thresholds and status. `formatReport` produces a compact terminal summary. `renderHtml` returns an offline, script-free timeline. See the [schema and interpretation guide](EVIDENCE.md) and a [recorded example](https://github.com/D2ubleAA/pw-between/blob/main/docs/example.json).
 
-The CLI supports `demo [-o demo.html]`, `report run.json [-o timeline.html]`, `check run.json [more.json...]`, `--help` and `--version`. Output commands refuse to overwrite existing files unless `--force` is used. The check command returns 0 if all inputs pass, 1 for any failed or incomplete observation, and 2 for invalid input or usage.
+## Correlate traces and compare builds
+
+| Export                                                   | Result                                                                                                                                                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `await correlateTrace(report, zipPath)`                  | A `TraceCorrelation` with watch boundaries, matching console markers, trace times and overlapping Playwright API calls. Requires an observation with `trace: true`.               |
+| `formatTrace(result)`, `renderTraceHtml(report, result)` | Terminal summary or offline timeline with trace matches.                                                                                                                          |
+| `compareReports(baseline, current, options?)`            | A `Comparison` with status, counts and rows. Accepts one report or a nonempty array on each side. Optional `failOnWarning` and `maxDurationIncreaseMs` control regression policy. |
+| `formatComparison(diff)`, `renderComparisonHtml(diff)`   | Terminal summary or standalone HTML for CI artifacts.                                                                                                                             |
+
+Use `pw-between trace run.json trace.zip` or `pw-between compare baseline current`. See the [workflow guide](WORKFLOWS.md) for CLI options, examples, statuses and limitations.
+
+The original CLI also supports `demo [-o demo.html]`, `report run.json [-o timeline.html]`, `check run.json [more.json...]`, `--help` and `--version`. Output commands refuse to overwrite existing files unless `--force` is used. The check command returns 0 if all inputs pass, 1 for any failed or incomplete observation, and 2 for invalid input or usage.

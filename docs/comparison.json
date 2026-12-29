@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "regressed",
+  "baselineRuns": 2,
+  "currentRuns": 2,
+  "counts": {
+    "regression": 1,
+    "advisory": 1,
+    "improvement": 1,
+    "incomplete": 0,
+    "added": 0,
+    "unchanged": 0,
+    "timing": 2
+  },
+  "rows": [
+    {
+      "name": "Archive search",
+      "rule": "No visible empty state",
+      "metric": "violations",
+      "before": 0,
+      "after": 1,
+      "change": "regression",
+      "reason": "More errors"
+    },
+    {
+      "name": "Archive search",
+      "rule": "No premature empty node",
+      "metric": "violations",
+      "before": 0,
+      "after": 1,
+      "change": "advisory",
+      "reason": "More warnings"
+    },
+    {
+      "name": "Payment",
+      "rule": "Pay stays disabled during submission",
+      "metric": "violations",
+      "before": 1,
+      "after": 0,
+      "change": "improvement",
+      "reason": "Resolved"
+    },
+    {
+      "name": "Archive search",
+      "rule": null,
+      "metric": "durationMs",
+      "before": 86.2,
+      "after": 120.8,
+      "change": "timing",
+      "reason": "Timing only"
+    },
+    {
+      "name": "Payment",
+      "rule": null,
+      "metric": "durationMs",
+      "before": 11.2,
+      "after": 8.4,
+      "change": "timing",
+      "reason": "Timing only"
+    }
+  ]
+}

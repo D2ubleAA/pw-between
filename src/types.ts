@@ -41,6 +41,8 @@ export interface Episode {
   endSource: Trigger;
   frames: number;
   samples: number;
+  /** Opaque console marker at the instant both thresholds were satisfied. */
+  trace?: { marker: string; atMs: number };
   /** True when both thresholds were reached. */
   qualified: boolean;
   reason: 'predicate' | 'out-of-order' | 'missing-step';
@@ -76,6 +78,14 @@ export interface Report {
   rules: RuleResult[];
   marks: Array<{ label: string; atMs: number }>;
   notes: string[];
+  trace?: {
+    id: string;
+    emitted: number;
+    skipped: number;
+    markers: Array<{ rule: number; violation: number; atMs: number }>;
+  };
+  shadowDom?: 'open';
+  visibility?: 'layout';
   capture?: {
     requestedAtMs: number;
     completedAtMs: number | null;
@@ -90,6 +100,10 @@ export interface Observation {
 export interface Options {
   name: string;
   rules: readonly Rule[];
+  /** Search and watch nested open shadow roots in the target document. */
+  shadowDom?: 'off' | 'open';
+  /** Emit opaque console markers into an existing Playwright recording. */
+  trace?: boolean;
   /** A visibility sample uses viewport intersection by default. */
   visibility?: 'viewport' | 'layout';
   maxEpisodes?: number;
@@ -110,6 +124,8 @@ export interface Watch extends Controls {
 }
 
 export interface ProbeOptions {
+  shadowDom?: 'open';
+  traceId?: string;
   name: string;
   rules: readonly Rule[];
   visibility: 'viewport' | 'layout';

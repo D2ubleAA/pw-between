@@ -1,14 +1,16 @@
 # How short a flash can the rule catch?
 
+This page records the original light DOM run for `v0.1.0`. See [nested Shadow DOM measurements](SHADOW-MEASUREMENTS.md) for the separate 0.2.0 experiment.
+
 In this run, the default frame rule detected **240 of 240** flashes with requested delays of 32, 64, 120 and 250 ms. It flagged **0 of 120** controls. All 720 final Playwright checks of the expected result and idle state passed. Shorter intervals are where the choice of evidence matters most.
 
 At a requested delay of 1 ms, Chromium produced 3 frame hits in 20 attempts. WebKit produced 20, with a median elapsed time of **16 ms**. A 1 ms timer request is a scheduling instruction. The measured interval can be much longer. These observations cannot establish a minimum detectable duration or rank engines.
 
-[Raw data for all 720 trials](measurements.json) · [Benchmark source](../scripts/benchmark.mjs) · [Evidence and limitations](EVIDENCE.md)
+[Raw data for all 720 trials](measurements.json) · [Benchmark source](https://github.com/D2ubleAA/pw-between/blob/v0.1.0/scripts/benchmark.mjs) · [Evidence and limitations](EVIDENCE.md)
 
 ## Reproduce the experiment
 
-From a checkout of this version, run the following commands.
+From a checkout of `v0.1.0`, run the following commands.
 
 ```sh
 npm ci --ignore-scripts

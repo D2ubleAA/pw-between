@@ -51,6 +51,46 @@
         padding: 24px 0 20px;
         border-bottom: 1px solid #cdd7cf;
       }
+      .links,
+      .scope {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+      }
+      .scope {
+        gap: 7px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .scope input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--green);
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 720px) {
+        .links {
+          order: 3;
+          flex: 1 0 100%;
+          justify-content: space-between;
+        }
+        .scope {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 370px) {
+        .brand {
+          gap: 6px;
+        }
+        .links {
+          gap: 6px;
+          font-size: 13px;
+        }
+      }
       .brand,
       .eyebrow,
       .result,
@@ -487,8 +527,12 @@
   <body>
     <nav>
       <div class="brand"><span class="logo">[·]</span>pw-between</div>
-      <span class="eyebrow">Transition lab / 01</span
-      ><a href="https://github.com/D2ubleAA/pw-between">GitHub ↗</a>
+      <div class="links">
+        <a href="https://d2ubleaa.github.io/pw-between/trace.html">Trace report ↗</a>
+        <a href="https://d2ubleaa.github.io/pw-between/comparison.html">CI comparison ↗</a>
+        <a href="https://github.com/D2ubleAA/pw-between">GitHub ↗</a>
+      </div>
+      <label class="scope"><input id="shadow" type="checkbox" /> Open Shadow DOM</label>
     </nav>
     <main>
       <header>

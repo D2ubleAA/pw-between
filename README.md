@@ -14,12 +14,14 @@ A search flashes “No results found” while a request is pending. A moment lat
 
 [![The final assertion passes, while the transition rule catches the empty state in a real Chromium run.](https://raw.githubusercontent.com/D2ubleAA/pw-between/main/docs/demo.png)](https://d2ubleaa.github.io/pw-between/)
 
+**New in 0.2.0** · [Run inside Shadow DOM](https://d2ubleaa.github.io/pw-between/?shadow) · [Match violations to a Playwright trace](https://d2ubleaa.github.io/pw-between/trace.html) · [Compare CI runs](https://d2ubleaa.github.io/pw-between/comparison.html)
+
 ## Try it in a minute
 
 In an existing Playwright Test project, install the package and add a spec. The example runs entirely in memory. It deliberately reproduces a bug.
 
 ```sh
-npm install --save-dev pw-between@0.1.0 @playwright/test
+npm install --save-dev pw-between@0.2.0 @playwright/test
 npx playwright install chromium
 ```
 
@@ -129,6 +131,32 @@ test('save without an error flash', async ({ page }, testInfo) => {
 });
 ```
 
+## Follow the same bug into a component and a trace
+
+Set `shadowDom: 'open'` to include nested open roots and `trace: true` to add anonymous markers to an existing Playwright recording. Both options are off by default. Keep the report and the ZIP from the **same test attempt**.
+
+The [runnable component example](https://github.com/D2ubleAA/pw-between/blob/main/examples/components.spec.ts) writes `run.json` alongside the runner's `trace.zip` when you run it with `--trace on`. Use the paths to those artifacts in the next command.
+
+```sh
+npx pw-between trace run.json trace.zip -o matched.html
+npx playwright show-trace trace.zip
+```
+
+In the [recorded example](https://d2ubleaa.github.io/pw-between/trace.html), a DOM rule first matches during a click. A frame rule qualifies later, while Playwright waits for the result. The report shows the call IDs and timestamps for both. Open the Console panel in Trace Viewer to find the corresponding markers.
+
+## Catch regressions between builds
+
+An error in search and a fix in payment can leave the total failure count unchanged. Compare by observation name and rule label to see both changes. Supply individual JSON files or folders containing one report per observation.
+
+```sh
+npx pw-between compare baseline current -o comparison.html
+npx pw-between compare baseline current --format json --fail-on-warning
+```
+
+[![Two CI runs show a new search error, a warning and a resolved payment defect.](https://raw.githubusercontent.com/D2ubleAA/pw-between/main/docs/comparison.png)](https://d2ubleaa.github.io/pw-between/comparison.html)
+
+The command writes the report and exits with `1` on regression or incomplete coverage. Existing violations with unchanged counts do not fail a comparison. Use `check` to require a clean run. See the [complete workflows](https://github.com/D2ubleAA/pw-between/blob/main/docs/WORKFLOWS.md) for recording policies, warning gates, timing budgets, examples and exit codes.
+
 ## Inspect and share a run
 
 ```sh
@@ -148,11 +176,14 @@ The fixture attaches HTML and JSON to failed observations. To request a separate
 - A DOM mutation can expose a state too brief to reach the next frame.
 - Visibility rules require one matching animation frame by default. Frame callbacks run before paint. They cannot establish that pixels reached the display.
 - A synchronous change that reverses within one task can escape every sample. Full-document navigation interrupts observation. Use one watch per document.
-- In [720 controlled trials](https://github.com/D2ubleAA/pw-between/blob/main/docs/MEASUREMENTS.md), the frame rule caught all 240 cases with 32–250 ms requested delays and flagged none of the 120 controls. With a 1 ms requested delay it caught 3 of 20 Chromium cases. Browser scheduling and system load matter.
+- In [720 light DOM trials with 0.1.0](https://github.com/D2ubleAA/pw-between/blob/main/docs/MEASUREMENTS.md), the frame rule caught all 240 cases with 32–250 ms requested delays and flagged none of the 120 controls. With a 1 ms requested delay it caught 3 of 20 Chromium cases. Browser scheduling and system load matter.
+- In [720 more trials with 0.2.0](https://github.com/D2ubleAA/pw-between/blob/main/docs/SHADOW-MEASUREMENTS.md), the same experiment used two nested open shadow roots. The frame rule caught 240/240 cases with 32–250 ms requested delays and flagged 0/120 controls. At 1 ms, it caught 4/20 Chromium cases.
 
 ## Compatibility and development
 
-Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. The package has no additional runtime dependencies.
+Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. No extra runtime packages are installed. The ZIP reader is bundled with its license notices and loaded only for trace correlation.
+
+**Upgrading from 0.1.0** · Existing imports, default selectors, fixtures, CLI commands and schema version 1 reports remain supported. Start a fresh baseline when you opt into a different observation scope. Keep labels stable within a baseline.
 
 The compatibility suite pairs Playwright Test 1.56.1 with TypeScript 5.9.3 and Playwright Test 1.66.1 with TypeScript 6.0.3. TypeScript 6 rejects older declarations in `playwright-core@1.56.1` with TS1540. Upgrade Playwright when moving to TypeScript 6.
 

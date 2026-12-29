@@ -2,12 +2,31 @@ import { renderHtml } from '../src/report.js';
 import { install } from '../src/probe.js';
 import { attribute, neverVisible } from '../src/rules.js';
 import type { Report } from '../src/types.js';
-const $ = (id: string) => document.getElementById(id)!;
+const app = document.getElementById('app')!;
+const toggle = document.getElementById('shadow') as HTMLInputElement;
+const $ = (id: string) => document.getElementById(id) ?? tree.getElementById(id)!;
 const delay = $('delay') as HTMLSelectElement;
 const controls = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
 let mode = 'bug';
 let latest: Report | undefined;
 const args = new URLSearchParams(location.search);
+const content = Array.from(app.childNodes);
+const host = document.createElement('archive-search');
+host.style.display = 'contents';
+const tree = host.attachShadow({ mode: 'open' });
+tree.append(document.querySelector('style')!.cloneNode(true));
+function mount() {
+  if (toggle.checked) {
+    tree.append(...content);
+    app.replaceChildren(host);
+  } else app.replaceChildren(...content);
+}
+toggle.checked = args.has('shadow');
+toggle.onchange = () => {
+  mount();
+  reset();
+};
+mount();
 const network = location.hostname === 'archive.test' && args.has('network');
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -46,10 +65,12 @@ async function run() {
   reset();
   const buttons = document.querySelectorAll<HTMLButtonElement>('button:not(#save):not(#save-html)');
   buttons.forEach((b) => (b.disabled = true));
+  toggle.disabled = true;
   delay.disabled = true;
   const probe = install({
     name: 'Archive search · ' + mode,
     visibility: 'viewport',
+    ...(toggle.checked ? { shadowDom: 'open' as const } : {}),
     maxEpisodes: 30,
     rules: [
       neverVisible('#empty', {
@@ -112,6 +133,7 @@ async function run() {
   } finally {
     probe.end();
     buttons.forEach((b) => (b.disabled = false));
+    toggle.disabled = false;
     delay.disabled = false;
   }
 }

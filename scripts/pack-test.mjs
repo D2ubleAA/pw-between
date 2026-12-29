@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import {
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  existsSync,
+} from 'node:fs';
 import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
@@ -23,7 +31,7 @@ const tar = Array.isArray(info) ? info[0] : info['pw-between'];
 const names = tar.files.map((f) => f.path);
 assert(
   names.every((f) =>
-    /^(dist\/|package\.json$|CHANGELOG\.md$|LICENSE$|README\.md$|docs\/(API|EVIDENCE)\.md$)/.test(
+    /^(dist\/|package\.json$|CHANGELOG\.md$|LICENSE$|README\.md$|docs\/(API|EVIDENCE|WORKFLOWS)\.md$)/.test(
       f,
     ),
   ),
@@ -35,11 +43,14 @@ for (const required of [
   'dist/test.cjs',
   'dist/demo.html',
   'dist/cli.js',
+  'dist/zip.cjs',
+  'dist/THIRD-PARTY-NOTICES.txt',
   'LICENSE',
   'CHANGELOG.md',
   'README.md',
   'docs/API.md',
   'docs/EVIDENCE.md',
+  'docs/WORKFLOWS.md',
 ]) {
   assert(names.includes(required), 'Missing ' + required);
 }
@@ -67,6 +78,7 @@ try {
     install,
     '@playwright/test@' + version,
     '@types/node@22',
+    'previous@npm:pw-between@0.1.0',
     'typescript@' + typescript,
   );
   assert.equal(
@@ -90,7 +102,42 @@ test('installed fixture',async({page,between},info)=>{
   const spec = join(dir, 'readme.spec.ts');
   writeFileSync(spec, snippet.replace('empty.hidden = false;', ''));
   writeFileSync(join(dir, 'search.spec.ts'), readFileSync('examples/search.spec.ts', 'utf8'));
+  writeFileSync(
+    join(dir, 'components.spec.ts'),
+    readFileSync('examples/components.spec.ts', 'utf8'),
+  );
   writeFileSync(join(dir, 'consumer.spec.ts'), code);
+  const compatibility = `import * as previous from 'previous';
+import * as next from 'pw-between';
+import {test, expect} from '@playwright/test';
+import type {Options as BeforeOptions, Report as BeforeReport} from 'previous';
+
+test('0.1.0 and 0.2.0 interoperate on unchanged tests',async({page})=>{
+  const legacy:BeforeOptions={name:'Search',rules:[
+    previous.neverVisible('#bad',{minFrames:0}),
+    previous.always(previous.disabled('button')),
+    previous.sequence([previous.attached('main'),previous.attached('output')],{strict:true})
+  ]};
+  const compatible:next.Options=legacy;
+  for(const key of Object.keys(previous))expect(next).toHaveProperty(key);
+  await page.setContent('<main><button disabled>Go</button></main>');
+  const action=async()=>{
+    await page.evaluate(()=>document.querySelector('main')!.insertAdjacentHTML('beforeend','<output id="bad">Empty</output>'));
+  };
+  const old=await previous.observe(page,legacy,action);
+  await page.locator('output').evaluate(e=>e.remove());
+  const current:BeforeReport=await next.observe(page,compatible,action);
+  expect(current.status).toEqual(old.status);
+  expect(current.rules.map(r=>r.violations)).toEqual([1,0,0]);
+  expect(next.compareReports(old,current).status).toBe('passed');
+  expect(next.parseReport(JSON.stringify(old))).toEqual(old);
+  expect(previous.parseReport(JSON.stringify(current))).toEqual(current);
+  const extended=await next.observe(page,{...compatible,shadowDom:'open',trace:true},()=>{});
+  expect(previous.parseReport(JSON.stringify(extended))).toEqual(extended);
+  expect(previous.renderHtml(extended)).toContain('Search');
+});`;
+  writeFileSync(join(dir, 'legacy.spec.ts'), compatibility);
+  writeFileSync(join(dir, 'legacy.spec.cts'), compatibility);
   writeFileSync(join(dir, 'consumer.spec.cts'), code);
   writeFileSync(
     join(dir, 'tsconfig.json'),
@@ -112,7 +159,35 @@ test('installed fixture',async({page,between},info)=>{
   if (typescript.startsWith('5.')) {
     checkTypes('--moduleResolution', 'node10', '--module', 'commonjs');
   }
-  run(dir, 'node_modules/@playwright/test/cli.js', 'test', '--workers=1', '--reporter=list');
+  run(
+    dir,
+    'node_modules/@playwright/test/cli.js',
+    'test',
+    '--workers=1',
+    '--reporter=list',
+    '--trace',
+    'on',
+  );
+  const results = join(dir, 'test-results');
+  const folder = readdirSync(results).find((f) => existsSync(join(results, f, 'run.json')));
+  assert(folder, 'Missing component report');
+  const report = join(results, folder, 'run.json');
+  const zip = join(results, folder, 'trace.zip');
+  run(dir, 'node_modules/pw-between/dist/cli.js', 'trace', report, zip, '-o', 'matched.json');
+  const matched = JSON.parse(readFileSync(join(dir, 'matched.json'), 'utf8'));
+  assert.equal(matched.status, 'matched');
+  assert.equal(matched.matches.length, 1);
+  run(dir, 'node_modules/pw-between/dist/cli.js', 'compare', report, report, '-o', 'compare.html');
+  assert.match(readFileSync(join(dir, 'compare.html'), 'utf8'), /Existing violations/);
+  run(
+    dir,
+    '--input-type=commonjs',
+    '-e',
+    `const api=require('pw-between'),fs=require('node:fs');api.correlateTrace(api.parseReport(fs.readFileSync(process.argv[1],'utf8')),process.argv[2]).then(r=>require('node:assert/strict').equal(r.status,'matched'))`,
+    report,
+    zip,
+  );
+  console.log('Verified a runner-generated trace, the comparison CLI and 0.1.0 interoperability.');
   run(
     dir,
     '--input-type=commonjs',

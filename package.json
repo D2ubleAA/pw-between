@@ -1,6 +1,6 @@
 {
   "name": "pw-between",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Catch fleeting UI regressions between Playwright assertions. Check transitions, inspect an offline timeline and attach evidence to failed tests.",
   "keywords": [
     "playwright",
@@ -12,7 +12,11 @@
     "ui-testing",
     "typescript",
     "accessibility",
-    "regression-testing"
+    "regression-testing",
+    "shadow-dom",
+    "web-components",
+    "trace-viewer",
+    "ci"
   ],
   "license": "MIT",
   "author": "AlexGF (https://github.com/D2ubleAA)",
@@ -28,13 +32,19 @@
     "node": ">=20"
   },
   "type": "module",
-  "sideEffects": ["./dist/test.js", "./dist/test.cjs", "./dist/cli.js"],
+  "sideEffects": [
+    "./dist/test.js",
+    "./dist/test.cjs",
+    "./dist/cli.js"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "typesVersions": {
     "*": {
-      "test": ["dist/test.d.ts"]
+      "test": [
+        "dist/test.d.ts"
+      ]
     }
   },
   "exports": {
@@ -66,7 +76,8 @@
     "dist",
     "CHANGELOG.md",
     "docs/API.md",
-    "docs/EVIDENCE.md"
+    "docs/EVIDENCE.md",
+    "docs/WORKFLOWS.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -77,7 +88,8 @@
     "test:pack": "node scripts/pack-test.mjs",
     "demo": "npm run build && node scripts/demo.mjs",
     "benchmark": "npm run build && node scripts/benchmark.mjs",
-    "docs:demo": "npm run demo && node scripts/docs.mjs",
+    "demo:components": "npm run build && node scripts/components.mjs",
+    "docs:demo": "npm run demo && node scripts/docs.mjs && node scripts/components.mjs --docs",
     "prepack": "npm run build",
     "format": "prettier --write src tests scripts demo examples *.ts docs/*.md *.md",
     "format:check": "prettier --check src tests scripts demo examples *.ts docs/*.md *.md"
@@ -88,8 +100,10 @@
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@types/node": "^22.0.0",
+    "@types/yauzl": "3.4.0",
     "esbuild": "0.28.2",
     "prettier": "3.10.3",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "yauzl": "3.4.0"
   }
 }

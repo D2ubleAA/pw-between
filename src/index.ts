@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import type { Frame, Page } from '@playwright/test';
 import type { Action, Observation, Options, Report, Target, Watch } from './types.js';
 import { install } from './probe.js';
@@ -40,6 +41,12 @@ export type {
   Watch,
 } from './types.js';
 export { formatReport, renderHtml, parseReport } from './report.js';
+
+export { correlateTrace, formatTrace, renderTraceHtml } from './trace.js';
+export type { TraceCorrelation, TraceAction, TraceMatch } from './trace.js';
+
+export { compareReports, formatComparison, renderComparisonHtml } from './compare.js';
+export type { CompareOptions, Comparison, ComparisonRow, Change } from './compare.js';
 
 export class BetweenError extends Error {
   readonly report: Report;
@@ -97,6 +104,7 @@ function incomplete(name: string): Report {
 
 async function start(target: Target, options: Options) {
   const config = normalize(options);
+  if (options.trace) config.traceId = randomUUID();
   const frame: Frame = 'mainFrame' in target ? target.mainFrame() : target;
   const page: Page = frame.page();
   const handle = await frame.evaluateHandle(install, config);

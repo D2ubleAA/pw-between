@@ -60,6 +60,8 @@ jobs:
           npx playwright test --project=chromium
       - run: npm run test:pack
       - if: matrix.suite == 'full'
-        run: npm run demo
+        run: |
+          npm run demo
+          node scripts/components.mjs
       - if: matrix.suite == 'full'
         run: npm audit --audit-level=high

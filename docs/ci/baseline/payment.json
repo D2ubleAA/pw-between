@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "name": "Payment",
+  "status": "failed",
+  "durationMs": 11.2,
+  "stats": {
+    "samples": 5,
+    "frames": 0,
+    "mutationBatches": 2,
+    "mutations": 2,
+    "events": 0,
+    "longestFrameGapMs": 11.2,
+    "hidden": false
+  },
+  "rules": [
+    {
+      "kind": "always",
+      "label": "Pay stays disabled during submission",
+      "severity": "error",
+      "minMs": 0,
+      "minFrames": 0,
+      "episodes": [
+        {
+          "reason": "predicate",
+          "startMs": 4.4,
+          "endMs": 9.9,
+          "durationMs": 5.5,
+          "startSource": "mutation",
+          "endSource": "mutation",
+          "qualified": true,
+          "frames": 0,
+          "samples": 2,
+          "trace": {
+            "marker": "pw-between:bf2a8773-4d3a-498c-afa8-d7dee18172f8:r1-v1",
+            "atMs": 4.4
+          }
+        }
+      ],
+      "violations": 1,
+      "observations": 1,
+      "omitted": 0,
+      "steps": []
+    }
+  ],
+  "marks": [
+    {
+      "label": "Submitting",
+      "atMs": 6
+    }
+  ],
+  "notes": [
+    "No animation frame was sampled. Frame-based checks have limited coverage."
+  ],
+  "shadowDom": "open",
+  "trace": {
+    "id": "bf2a8773-4d3a-498c-afa8-d7dee18172f8",
+    "emitted": 1,
+    "skipped": 0,
+    "markers": [
+      {
+        "rule": 1,
+        "violation": 1,
+        "atMs": 4.4
+      }
+    ]
+  }
+}

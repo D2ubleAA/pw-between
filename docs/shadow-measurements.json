@@ -1,0 +1,7228 @@
+{
+  "version": "0.2.0",
+  "playwright": "1.66.1",
+  "system": "win32 x64",
+  "node": "v24.14.0",
+  "repeats": 20,
+  "scope": "two nested open roots",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "161.0.8219.4",
+      "trials": [
+        {
+          "round": 0,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15.8
+        },
+        {
+          "round": 0,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 0.6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.9
+        },
+        {
+          "round": 0,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 2.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 0,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 4.7,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 0,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 8.7,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 0,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 18.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18.6
+        },
+        {
+          "round": 0,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 33.5,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17.1
+        },
+        {
+          "round": 0,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 65.3,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17.6
+        },
+        {
+          "round": 0,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 133.1,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 17
+        },
+        {
+          "round": 0,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 260.8,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 17.6
+        },
+        {
+          "round": 0,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 0,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 1,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 1,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.4
+        },
+        {
+          "round": 1,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 1,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 8.4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 1,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 17.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.9
+        },
+        {
+          "round": 1,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 38.6,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17.6
+        },
+        {
+          "round": 1,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 64.2,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.5
+        },
+        {
+          "round": 1,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 1,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 256.6,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18.1
+        },
+        {
+          "round": 1,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 42.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.2
+        },
+        {
+          "round": 1,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 42.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 1,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 2,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 1.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.9
+        },
+        {
+          "round": 2,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 5.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 2,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 9.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.3
+        },
+        {
+          "round": 2,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 17.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.4
+        },
+        {
+          "round": 2,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 34.8,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17.4
+        },
+        {
+          "round": 2,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 65.3,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.1
+        },
+        {
+          "round": 2,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 132.1,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18
+        },
+        {
+          "round": 2,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 251.1,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 17.6
+        },
+        {
+          "round": 2,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 35,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 2,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 34,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 2,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 2,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 0.3,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 3,
+          "scenario": 4,
+          "offset": 4,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.1
+        },
+        {
+          "round": 3,
+          "scenario": 8,
+          "offset": 4,
+          "actual": 8.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.4
+        },
+        {
+          "round": 3,
+          "scenario": 16,
+          "offset": 4,
+          "actual": 16.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.5
+        },
+        {
+          "round": 3,
+          "scenario": 32,
+          "offset": 4,
+          "actual": 45.7,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17.5
+        },
+        {
+          "round": 3,
+          "scenario": 64,
+          "offset": 4,
+          "actual": 69.7,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.3
+        },
+        {
+          "round": 3,
+          "scenario": 120,
+          "offset": 4,
+          "actual": 123.4,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17.5
+        },
+        {
+          "round": 3,
+          "scenario": 250,
+          "offset": 4,
+          "actual": 251.4,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18
+        },
+        {
+          "round": 3,
+          "scenario": "fixed",
+          "offset": 4,
+          "actual": 44.7,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 3,
+          "scenario": "valid-empty",
+          "offset": 4,
+          "actual": 41.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 3,
+          "scenario": "same-task",
+          "offset": 4,
+          "actual": 0.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.3
+        },
+        {
+          "round": 3,
+          "scenario": "microtask",
+          "offset": 4,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 3,
+          "scenario": 1,
+          "offset": 4,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 4,
+          "scenario": 8,
+          "offset": 11,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.5
+        },
+        {
+          "round": 4,
+          "scenario": 16,
+          "offset": 11,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.6
+        },
+        {
+          "round": 4,
+          "scenario": 32,
+          "offset": 11,
+          "actual": 38.4,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17
+        },
+        {
+          "round": 4,
+          "scenario": 64,
+          "offset": 11,
+          "actual": 68.1,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.4
+        },
+        {
+          "round": 4,
+          "scenario": 120,
+          "offset": 11,
+          "actual": 120.6,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 4,
+          "scenario": 250,
+          "offset": 11,
+          "actual": 254.3,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 18
+        },
+        {
+          "round": 4,
+          "scenario": "fixed",
+          "offset": 11,
+          "actual": 37.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 4,
+          "scenario": "valid-empty",
+          "offset": 11,
+          "actual": 32.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 4,
+          "scenario": "same-task",
+          "offset": 11,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 4,
+          "scenario": "microtask",
+          "offset": 11,
+          "actual": 0.4,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.7
+        },
+        {
+          "round": 4,
+          "scenario": 1,
+          "offset": 11,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 4,
+          "scenario": 4,
+          "offset": 11,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.9
+        },
+        {
+          "round": 5,
+          "scenario": 16,
+          "offset": 1,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 5,
+          "scenario": 32,
+          "offset": 1,
+          "actual": 36.4,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 16.9
+        },
+        {
+          "round": 5,
+          "scenario": 64,
+          "offset": 1,
+          "actual": 65.5,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.2
+        },
+        {
+          "round": 5,
+          "scenario": 120,
+          "offset": 1,
+          "actual": 130.6,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17.6
+        },
+        {
+          "round": 5,
+          "scenario": 250,
+          "offset": 1,
+          "actual": 253.1,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18
+        },
+        {
+          "round": 5,
+          "scenario": "fixed",
+          "offset": 1,
+          "actual": 32.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 5,
+          "scenario": "valid-empty",
+          "offset": 1,
+          "actual": 43.6,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.4
+        },
+        {
+          "round": 5,
+          "scenario": "same-task",
+          "offset": 1,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 5,
+          "scenario": "microtask",
+          "offset": 1,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 5,
+          "scenario": 1,
+          "offset": 1,
+          "actual": 1.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 5,
+          "scenario": 4,
+          "offset": 1,
+          "actual": 5.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.4
+        },
+        {
+          "round": 5,
+          "scenario": 8,
+          "offset": 1,
+          "actual": 10,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": 32,
+          "offset": 8,
+          "actual": 34,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 6,
+          "scenario": 64,
+          "offset": 8,
+          "actual": 74.3,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.5
+        },
+        {
+          "round": 6,
+          "scenario": 120,
+          "offset": 8,
+          "actual": 124.5,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18
+        },
+        {
+          "round": 6,
+          "scenario": 250,
+          "offset": 8,
+          "actual": 250.2,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18.2
+        },
+        {
+          "round": 6,
+          "scenario": "fixed",
+          "offset": 8,
+          "actual": 40.8,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 6,
+          "scenario": "valid-empty",
+          "offset": 8,
+          "actual": 38.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.7
+        },
+        {
+          "round": 6,
+          "scenario": "same-task",
+          "offset": 8,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 14.8
+        },
+        {
+          "round": 6,
+          "scenario": "microtask",
+          "offset": 8,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 6,
+          "scenario": 1,
+          "offset": 8,
+          "actual": 1.9,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": 4,
+          "offset": 8,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.9
+        },
+        {
+          "round": 6,
+          "scenario": 8,
+          "offset": 8,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": 16,
+          "offset": 8,
+          "actual": 16.7,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.6
+        },
+        {
+          "round": 7,
+          "scenario": 64,
+          "offset": 15,
+          "actual": 67,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.4
+        },
+        {
+          "round": 7,
+          "scenario": 120,
+          "offset": 15,
+          "actual": 122.8,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17.6
+        },
+        {
+          "round": 7,
+          "scenario": 250,
+          "offset": 15,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 17.6
+        },
+        {
+          "round": 7,
+          "scenario": "fixed",
+          "offset": 15,
+          "actual": 35.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 7,
+          "scenario": "valid-empty",
+          "offset": 15,
+          "actual": 34.6,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 7,
+          "scenario": "same-task",
+          "offset": 15,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.7
+        },
+        {
+          "round": 7,
+          "scenario": "microtask",
+          "offset": 15,
+          "actual": 0.3,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 7,
+          "scenario": 1,
+          "offset": 15,
+          "actual": 1.2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.5
+        },
+        {
+          "round": 7,
+          "scenario": 4,
+          "offset": 15,
+          "actual": 6,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 18
+        },
+        {
+          "round": 7,
+          "scenario": 8,
+          "offset": 15,
+          "actual": 8.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.3
+        },
+        {
+          "round": 7,
+          "scenario": 16,
+          "offset": 15,
+          "actual": 16.4,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 7,
+          "scenario": 32,
+          "offset": 15,
+          "actual": 35.2,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17
+        },
+        {
+          "round": 8,
+          "scenario": 120,
+          "offset": 5,
+          "actual": 125.9,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 17
+        },
+        {
+          "round": 8,
+          "scenario": 250,
+          "offset": 5,
+          "actual": 254.1,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18.1
+        },
+        {
+          "round": 8,
+          "scenario": "fixed",
+          "offset": 5,
+          "actual": 44.9,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 8,
+          "scenario": "valid-empty",
+          "offset": 5,
+          "actual": 38.5,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.5
+        },
+        {
+          "round": 8,
+          "scenario": "same-task",
+          "offset": 5,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 8,
+          "scenario": "microtask",
+          "offset": 5,
+          "actual": 0.3,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 8,
+          "scenario": 1,
+          "offset": 5,
+          "actual": 2.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 4,
+          "offset": 5,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 8,
+          "scenario": 8,
+          "offset": 5,
+          "actual": 10,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 16,
+          "offset": 5,
+          "actual": 17.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.9
+        },
+        {
+          "round": 8,
+          "scenario": 32,
+          "offset": 5,
+          "actual": 36,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17.6
+        },
+        {
+          "round": 8,
+          "scenario": 64,
+          "offset": 5,
+          "actual": 77.4,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17
+        },
+        {
+          "round": 9,
+          "scenario": 250,
+          "offset": 12,
+          "actual": 250.1,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 17.9
+        },
+        {
+          "round": 9,
+          "scenario": "fixed",
+          "offset": 12,
+          "actual": 37.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 9,
+          "scenario": "valid-empty",
+          "offset": 12,
+          "actual": 32.6,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 9,
+          "scenario": "same-task",
+          "offset": 12,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 9,
+          "scenario": "microtask",
+          "offset": 12,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 9,
+          "scenario": 1,
+          "offset": 12,
+          "actual": 2.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 9,
+          "scenario": 4,
+          "offset": 12,
+          "actual": 5.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 9,
+          "scenario": 8,
+          "offset": 12,
+          "actual": 9.9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.9
+        },
+        {
+          "round": 9,
+          "scenario": 16,
+          "offset": 12,
+          "actual": 18.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 9,
+          "scenario": 32,
+          "offset": 12,
+          "actual": 38.4,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17.7
+        },
+        {
+          "round": 9,
+          "scenario": 64,
+          "offset": 12,
+          "actual": 65.8,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.6
+        },
+        {
+          "round": 9,
+          "scenario": 120,
+          "offset": 12,
+          "actual": 120.9,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18.3
+        },
+        {
+          "round": 10,
+          "scenario": "fixed",
+          "offset": 2,
+          "actual": 40.5,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 10,
+          "scenario": "valid-empty",
+          "offset": 2,
+          "actual": 34.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 10,
+          "scenario": "same-task",
+          "offset": 2,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 10,
+          "scenario": "microtask",
+          "offset": 2,
+          "actual": 0.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.5
+        },
+        {
+          "round": 10,
+          "scenario": 1,
+          "offset": 2,
+          "actual": 2.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18.6
+        },
+        {
+          "round": 10,
+          "scenario": 4,
+          "offset": 2,
+          "actual": 4.9,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.7
+        },
+        {
+          "round": 10,
+          "scenario": 8,
+          "offset": 2,
+          "actual": 8.6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 10,
+          "scenario": 16,
+          "offset": 2,
+          "actual": 17.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 18.1
+        },
+        {
+          "round": 10,
+          "scenario": 32,
+          "offset": 2,
+          "actual": 32.5,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 10,
+          "scenario": 64,
+          "offset": 2,
+          "actual": 64.9,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 18.1
+        },
+        {
+          "round": 10,
+          "scenario": 120,
+          "offset": 2,
+          "actual": 124.1,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 10,
+          "scenario": 250,
+          "offset": 2,
+          "actual": 253.4,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 17.7
+        },
+        {
+          "round": 11,
+          "scenario": "valid-empty",
+          "offset": 9,
+          "actual": 40.8,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 11,
+          "scenario": "same-task",
+          "offset": 9,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 11,
+          "scenario": "microtask",
+          "offset": 9,
+          "actual": 0.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.5
+        },
+        {
+          "round": 11,
+          "scenario": 1,
+          "offset": 9,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 11,
+          "scenario": 4,
+          "offset": 9,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 11,
+          "scenario": 8,
+          "offset": 9,
+          "actual": 9.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 11,
+          "scenario": 16,
+          "offset": 9,
+          "actual": 16.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.5
+        },
+        {
+          "round": 11,
+          "scenario": 32,
+          "offset": 9,
+          "actual": 35.2,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 18.1
+        },
+        {
+          "round": 11,
+          "scenario": 64,
+          "offset": 9,
+          "actual": 72.3,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 17.1
+        },
+        {
+          "round": 11,
+          "scenario": 120,
+          "offset": 9,
+          "actual": 123.4,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18
+        },
+        {
+          "round": 11,
+          "scenario": 250,
+          "offset": 9,
+          "actual": 252.2,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18.1
+        },
+        {
+          "round": 11,
+          "scenario": "fixed",
+          "offset": 9,
+          "actual": 39.8,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 12,
+          "scenario": "same-task",
+          "offset": 16,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 12,
+          "scenario": "microtask",
+          "offset": 16,
+          "actual": 0.3,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 12,
+          "scenario": 1,
+          "offset": 16,
+          "actual": 1.9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.7
+        },
+        {
+          "round": 12,
+          "scenario": 4,
+          "offset": 16,
+          "actual": 4.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.3
+        },
+        {
+          "round": 12,
+          "scenario": 8,
+          "offset": 16,
+          "actual": 9.9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 12,
+          "scenario": 16,
+          "offset": 16,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 18.2
+        },
+        {
+          "round": 12,
+          "scenario": 32,
+          "offset": 16,
+          "actual": 40.6,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 18
+        },
+        {
+          "round": 12,
+          "scenario": 64,
+          "offset": 16,
+          "actual": 66.1,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.4
+        },
+        {
+          "round": 12,
+          "scenario": 120,
+          "offset": 16,
+          "actual": 133.7,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18
+        },
+        {
+          "round": 12,
+          "scenario": 250,
+          "offset": 16,
+          "actual": 250.5,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 17.4
+        },
+        {
+          "round": 12,
+          "scenario": "fixed",
+          "offset": 16,
+          "actual": 33.7,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 12,
+          "scenario": "valid-empty",
+          "offset": 16,
+          "actual": 33.3,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 13,
+          "scenario": "microtask",
+          "offset": 6,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 13,
+          "scenario": 1,
+          "offset": 6,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.9
+        },
+        {
+          "round": 13,
+          "scenario": 4,
+          "offset": 6,
+          "actual": 5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.4
+        },
+        {
+          "round": 13,
+          "scenario": 8,
+          "offset": 6,
+          "actual": 9.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 13,
+          "scenario": 16,
+          "offset": 6,
+          "actual": 17.6,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.6
+        },
+        {
+          "round": 13,
+          "scenario": 32,
+          "offset": 6,
+          "actual": 42.7,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17.6
+        },
+        {
+          "round": 13,
+          "scenario": 64,
+          "offset": 6,
+          "actual": 68.6,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 18.1
+        },
+        {
+          "round": 13,
+          "scenario": 120,
+          "offset": 6,
+          "actual": 120.9,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 13,
+          "scenario": 250,
+          "offset": 6,
+          "actual": 260.6,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 18
+        },
+        {
+          "round": 13,
+          "scenario": "fixed",
+          "offset": 6,
+          "actual": 43.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.4
+        },
+        {
+          "round": 13,
+          "scenario": "valid-empty",
+          "offset": 6,
+          "actual": 38.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 13,
+          "scenario": "same-task",
+          "offset": 6,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.2
+        },
+        {
+          "round": 14,
+          "scenario": 1,
+          "offset": 13,
+          "actual": 3.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 14,
+          "scenario": 4,
+          "offset": 13,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 14,
+          "scenario": 8,
+          "offset": 13,
+          "actual": 8.6,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.6
+        },
+        {
+          "round": 14,
+          "scenario": 16,
+          "offset": 13,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.6
+        },
+        {
+          "round": 14,
+          "scenario": 32,
+          "offset": 13,
+          "actual": 35.3,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 17.2
+        },
+        {
+          "round": 14,
+          "scenario": 64,
+          "offset": 13,
+          "actual": 68.2,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.4
+        },
+        {
+          "round": 14,
+          "scenario": 120,
+          "offset": 13,
+          "actual": 123.2,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18.1
+        },
+        {
+          "round": 14,
+          "scenario": 250,
+          "offset": 13,
+          "actual": 253.6,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 18.1
+        },
+        {
+          "round": 14,
+          "scenario": "fixed",
+          "offset": 13,
+          "actual": 38.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.5
+        },
+        {
+          "round": 14,
+          "scenario": "valid-empty",
+          "offset": 13,
+          "actual": 35.6,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 14,
+          "scenario": "same-task",
+          "offset": 13,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 14,
+          "scenario": "microtask",
+          "offset": 13,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 4,
+          "offset": 3,
+          "actual": 5.5,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 15,
+          "scenario": 8,
+          "offset": 3,
+          "actual": 8.9,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 16,
+          "offset": 3,
+          "actual": 18.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 15,
+          "scenario": 32,
+          "offset": 3,
+          "actual": 41.6,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 18.1
+        },
+        {
+          "round": 15,
+          "scenario": 64,
+          "offset": 3,
+          "actual": 67.1,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 18.2
+        },
+        {
+          "round": 15,
+          "scenario": 120,
+          "offset": 3,
+          "actual": 130.4,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 17.6
+        },
+        {
+          "round": 15,
+          "scenario": 250,
+          "offset": 3,
+          "actual": 258.9,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18
+        },
+        {
+          "round": 15,
+          "scenario": "fixed",
+          "offset": 3,
+          "actual": 37.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 15,
+          "scenario": "valid-empty",
+          "offset": 3,
+          "actual": 45.8,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 15,
+          "scenario": "same-task",
+          "offset": 3,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.4
+        },
+        {
+          "round": 15,
+          "scenario": "microtask",
+          "offset": 3,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.1
+        },
+        {
+          "round": 15,
+          "scenario": 1,
+          "offset": 3,
+          "actual": 2.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 16,
+          "scenario": 8,
+          "offset": 10,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 18
+        },
+        {
+          "round": 16,
+          "scenario": 16,
+          "offset": 10,
+          "actual": 16.5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16.7
+        },
+        {
+          "round": 16,
+          "scenario": 32,
+          "offset": 10,
+          "actual": 34.7,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 16,
+          "scenario": 64,
+          "offset": 10,
+          "actual": 72.7,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 18.1
+        },
+        {
+          "round": 16,
+          "scenario": 120,
+          "offset": 10,
+          "actual": 120.6,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17.9
+        },
+        {
+          "round": 16,
+          "scenario": 250,
+          "offset": 10,
+          "actual": 256.3,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 17.5
+        },
+        {
+          "round": 16,
+          "scenario": "fixed",
+          "offset": 10,
+          "actual": 37.8,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 16,
+          "scenario": "valid-empty",
+          "offset": 10,
+          "actual": 39,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.6
+        },
+        {
+          "round": 16,
+          "scenario": "same-task",
+          "offset": 10,
+          "actual": 0.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.6
+        },
+        {
+          "round": 16,
+          "scenario": "microtask",
+          "offset": 10,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 16,
+          "scenario": 1,
+          "offset": 10,
+          "actual": 2.6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 16,
+          "scenario": 4,
+          "offset": 10,
+          "actual": 4.6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 17,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 16.3,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 17,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 32.7,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 17,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 66.4,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17.1
+        },
+        {
+          "round": 17,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 128.8,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 17,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 250.9,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18
+        },
+        {
+          "round": 17,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 32.7,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18.1
+        },
+        {
+          "round": 17,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 33.4,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 17,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 0.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.1
+        },
+        {
+          "round": 17,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 17,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 1.8,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.2
+        },
+        {
+          "round": 17,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 5.7,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 9.1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17.7
+        },
+        {
+          "round": 18,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 34.7,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 18,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 74.8,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 18.1
+        },
+        {
+          "round": 18,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 124.2,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 17.5
+        },
+        {
+          "round": 18,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 251.9,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 18
+        },
+        {
+          "round": 18,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 40.4,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.2
+        },
+        {
+          "round": 18,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 38.6,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 18,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0.1,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 18,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 0.3,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 18,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.5
+        },
+        {
+          "round": 18,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 6,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15.6
+        },
+        {
+          "round": 18,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 8.9,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 18,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 19,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 68.4,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 18
+        },
+        {
+          "round": 19,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 127.2,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 18
+        },
+        {
+          "round": 19,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 252.5,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 18
+        },
+        {
+          "round": 19,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 35.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 19,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 36.2,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 17.5
+        },
+        {
+          "round": 19,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16.2
+        },
+        {
+          "round": 19,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 0.2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16.9
+        },
+        {
+          "round": 19,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.4
+        },
+        {
+          "round": 19,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 5.9,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.3
+        },
+        {
+          "round": 19,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 8.6,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 19,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 16.1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17.1
+        },
+        {
+          "round": 19,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 33.4,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 18.2
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0.1",
+      "trials": [
+        {
+          "round": 0,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 0,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 0,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 0,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 31,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 1,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 2,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 6
+        },
+        {
+          "round": 2,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 2,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 4,
+          "offset": 4,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 8,
+          "offset": 4,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 16,
+          "offset": 4,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 32,
+          "offset": 4,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 64,
+          "offset": 4,
+          "actual": 63,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 120,
+          "offset": 4,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 28,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": 250,
+          "offset": 4,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": "fixed",
+          "offset": 4,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": "valid-empty",
+          "offset": 4,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 3,
+          "scenario": "same-task",
+          "offset": 4,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 3,
+          "scenario": "microtask",
+          "offset": 4,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 3,
+          "scenario": 1,
+          "offset": 4,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 4,
+          "scenario": 8,
+          "offset": 11,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 16,
+          "offset": 11,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 32,
+          "offset": 11,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 64,
+          "offset": 11,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 120,
+          "offset": 11,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 250,
+          "offset": 11,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": "fixed",
+          "offset": 11,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": "valid-empty",
+          "offset": 11,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 6
+        },
+        {
+          "round": 4,
+          "scenario": "same-task",
+          "offset": 11,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": "microtask",
+          "offset": 11,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 1,
+          "offset": 11,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 4,
+          "scenario": 4,
+          "offset": 11,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": 16,
+          "offset": 1,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": 32,
+          "offset": 1,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": 64,
+          "offset": 1,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": 120,
+          "offset": 1,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 5,
+          "scenario": 250,
+          "offset": 1,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": "fixed",
+          "offset": 1,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": "valid-empty",
+          "offset": 1,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 5,
+          "scenario": "same-task",
+          "offset": 1,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 5,
+          "scenario": "microtask",
+          "offset": 1,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 5,
+          "scenario": 1,
+          "offset": 1,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 5,
+          "scenario": 4,
+          "offset": 1,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 4
+        },
+        {
+          "round": 5,
+          "scenario": 8,
+          "offset": 1,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 4
+        },
+        {
+          "round": 6,
+          "scenario": 32,
+          "offset": 8,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 64,
+          "offset": 8,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 120,
+          "offset": 8,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 28,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 250,
+          "offset": 8,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": "fixed",
+          "offset": 8,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": "valid-empty",
+          "offset": 8,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": "same-task",
+          "offset": 8,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": "microtask",
+          "offset": 8,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 1,
+          "offset": 8,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 4,
+          "offset": 8,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 8,
+          "offset": 8,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 6,
+          "scenario": 16,
+          "offset": 8,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 64,
+          "offset": 15,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 6
+        },
+        {
+          "round": 7,
+          "scenario": 120,
+          "offset": 15,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 250,
+          "offset": 15,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": "fixed",
+          "offset": 15,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": "valid-empty",
+          "offset": 15,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": "same-task",
+          "offset": 15,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 6
+        },
+        {
+          "round": 7,
+          "scenario": "microtask",
+          "offset": 15,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 1,
+          "offset": 15,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 4
+        },
+        {
+          "round": 7,
+          "scenario": 4,
+          "offset": 15,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 8,
+          "offset": 15,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 16,
+          "offset": 15,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 7,
+          "scenario": 32,
+          "offset": 15,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 120,
+          "offset": 5,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 8,
+          "scenario": 250,
+          "offset": 5,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": "fixed",
+          "offset": 5,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": "valid-empty",
+          "offset": 5,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": "same-task",
+          "offset": 5,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 8,
+          "scenario": "microtask",
+          "offset": 5,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 1,
+          "offset": 5,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 8,
+          "scenario": 4,
+          "offset": 5,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 8,
+          "offset": 5,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 16,
+          "offset": 5,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 32,
+          "offset": 5,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 8,
+          "scenario": 64,
+          "offset": 5,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 250,
+          "offset": 12,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": "fixed",
+          "offset": 12,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": "valid-empty",
+          "offset": 12,
+          "actual": 31,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": "same-task",
+          "offset": 12,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 9,
+          "scenario": "microtask",
+          "offset": 12,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 1,
+          "offset": 12,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 4,
+          "offset": 12,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 8,
+          "offset": 12,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 16,
+          "offset": 12,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 32,
+          "offset": 12,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 64,
+          "offset": 12,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 9,
+          "scenario": 120,
+          "offset": 12,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 28,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": "fixed",
+          "offset": 2,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": "valid-empty",
+          "offset": 2,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": "same-task",
+          "offset": 2,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": "microtask",
+          "offset": 2,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 10,
+          "scenario": 1,
+          "offset": 2,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 4,
+          "offset": 2,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 8,
+          "offset": 2,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 16,
+          "offset": 2,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 32,
+          "offset": 2,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 64,
+          "offset": 2,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 120,
+          "offset": 2,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 10,
+          "scenario": 250,
+          "offset": 2,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": "valid-empty",
+          "offset": 9,
+          "actual": 34,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": "same-task",
+          "offset": 9,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 11,
+          "scenario": "microtask",
+          "offset": 9,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 11,
+          "scenario": 1,
+          "offset": 9,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": 4,
+          "offset": 9,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": 8,
+          "offset": 9,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 4
+        },
+        {
+          "round": 11,
+          "scenario": 16,
+          "offset": 9,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": 32,
+          "offset": 9,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": 64,
+          "offset": 9,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": 120,
+          "offset": 9,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 11,
+          "scenario": 250,
+          "offset": 9,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 11,
+          "scenario": "fixed",
+          "offset": 9,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": "same-task",
+          "offset": 16,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": "microtask",
+          "offset": 16,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 1,
+          "offset": 16,
+          "actual": 2,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 4,
+          "offset": 16,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 8,
+          "offset": 16,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 16,
+          "offset": 16,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 32,
+          "offset": 16,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 64,
+          "offset": 16,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 120,
+          "offset": 16,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": 250,
+          "offset": 16,
+          "actual": 252,
+          "frame": true,
+          "sample": true,
+          "frames": 61,
+          "gap": 6
+        },
+        {
+          "round": 12,
+          "scenario": "fixed",
+          "offset": 16,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 12,
+          "scenario": "valid-empty",
+          "offset": 16,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": "microtask",
+          "offset": 6,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 1,
+          "offset": 6,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 13,
+          "scenario": 4,
+          "offset": 6,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 8,
+          "offset": 6,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 16,
+          "offset": 6,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 4
+        },
+        {
+          "round": 13,
+          "scenario": 32,
+          "offset": 6,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 64,
+          "offset": 6,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 120,
+          "offset": 6,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": 250,
+          "offset": 6,
+          "actual": 252,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": "fixed",
+          "offset": 6,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": "valid-empty",
+          "offset": 6,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 13,
+          "scenario": "same-task",
+          "offset": 6,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 1,
+          "offset": 13,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 4,
+          "offset": 13,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 8,
+          "offset": 13,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 16,
+          "offset": 13,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 32,
+          "offset": 13,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 64,
+          "offset": 13,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 120,
+          "offset": 13,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": 250,
+          "offset": 13,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 6
+        },
+        {
+          "round": 14,
+          "scenario": "fixed",
+          "offset": 13,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": "valid-empty",
+          "offset": 13,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": "same-task",
+          "offset": 13,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 14,
+          "scenario": "microtask",
+          "offset": 13,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 4,
+          "offset": 3,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 8,
+          "offset": 3,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 16,
+          "offset": 3,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 32,
+          "offset": 3,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 64,
+          "offset": 3,
+          "actual": 64,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": 120,
+          "offset": 3,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 6
+        },
+        {
+          "round": 15,
+          "scenario": 250,
+          "offset": 3,
+          "actual": 249,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": "fixed",
+          "offset": 3,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": "valid-empty",
+          "offset": 3,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 15,
+          "scenario": "same-task",
+          "offset": 3,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 15,
+          "scenario": "microtask",
+          "offset": 3,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 15,
+          "scenario": 1,
+          "offset": 3,
+          "actual": 1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 8,
+          "offset": 10,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 16,
+          "offset": 10,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 32,
+          "offset": 10,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 64,
+          "offset": 10,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 120,
+          "offset": 10,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 250,
+          "offset": 10,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": "fixed",
+          "offset": 10,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": "valid-empty",
+          "offset": 10,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": "same-task",
+          "offset": 10,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 16,
+          "scenario": "microtask",
+          "offset": 10,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 1,
+          "offset": 10,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 16,
+          "scenario": 4,
+          "offset": 10,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 17,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 17,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 17,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 4
+        },
+        {
+          "round": 17,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 4,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 4
+        },
+        {
+          "round": 17,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 120,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 251,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 6
+        },
+        {
+          "round": 18,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 1,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 8,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 18,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 18,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 65,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 121,
+          "frame": true,
+          "sample": true,
+          "frames": 29,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 250,
+          "frame": true,
+          "sample": true,
+          "frames": 60,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 33,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 32,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 5,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 9,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 5
+        },
+        {
+          "round": 19,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 33,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 5
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "trials": [
+        {
+          "round": 0,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 0,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 2,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 7
+        },
+        {
+          "round": 0,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 0,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 16
+        },
+        {
+          "round": 0,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 16
+        },
+        {
+          "round": 0,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 16
+        },
+        {
+          "round": 0,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 20
+        },
+        {
+          "round": 0,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 30
+        },
+        {
+          "round": 0,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 125,
+          "frame": true,
+          "sample": true,
+          "frames": 9,
+          "gap": 21
+        },
+        {
+          "round": 0,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 264,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 25
+        },
+        {
+          "round": 0,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 23
+        },
+        {
+          "round": 0,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 19
+        },
+        {
+          "round": 1,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 1,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 1,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 1,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 1,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 1,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 29
+        },
+        {
+          "round": 1,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 23
+        },
+        {
+          "round": 1,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17
+        },
+        {
+          "round": 1,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 260,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 31
+        },
+        {
+          "round": 1,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 28
+        },
+        {
+          "round": 1,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 25
+        },
+        {
+          "round": 1,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 2,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 2,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 14,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 2,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 2,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 2,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 22
+        },
+        {
+          "round": 2,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 19
+        },
+        {
+          "round": 2,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 125,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 29
+        },
+        {
+          "round": 2,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 263,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 17
+        },
+        {
+          "round": 2,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 30
+        },
+        {
+          "round": 2,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 26
+        },
+        {
+          "round": 2,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 2,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 3,
+          "scenario": 4,
+          "offset": 4,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 3,
+          "scenario": 8,
+          "offset": 4,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 3,
+          "scenario": 16,
+          "offset": 4,
+          "actual": 29,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 3,
+          "scenario": 32,
+          "offset": 4,
+          "actual": 44,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 20
+        },
+        {
+          "round": 3,
+          "scenario": 64,
+          "offset": 4,
+          "actual": 79,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 18
+        },
+        {
+          "round": 3,
+          "scenario": 120,
+          "offset": 4,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 25
+        },
+        {
+          "round": 3,
+          "scenario": 250,
+          "offset": 4,
+          "actual": 261,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 29
+        },
+        {
+          "round": 3,
+          "scenario": "fixed",
+          "offset": 4,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 22
+        },
+        {
+          "round": 3,
+          "scenario": "valid-empty",
+          "offset": 4,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 31
+        },
+        {
+          "round": 3,
+          "scenario": "same-task",
+          "offset": 4,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 3,
+          "scenario": "microtask",
+          "offset": 4,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 3,
+          "scenario": 1,
+          "offset": 4,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 4,
+          "scenario": 8,
+          "offset": 11,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 4,
+          "scenario": 16,
+          "offset": 11,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 4,
+          "scenario": 32,
+          "offset": 11,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 31
+        },
+        {
+          "round": 4,
+          "scenario": 64,
+          "offset": 11,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 24
+        },
+        {
+          "round": 4,
+          "scenario": 120,
+          "offset": 11,
+          "actual": 123,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 31
+        },
+        {
+          "round": 4,
+          "scenario": 250,
+          "offset": 11,
+          "actual": 264,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 21
+        },
+        {
+          "round": 4,
+          "scenario": "fixed",
+          "offset": 11,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 4,
+          "scenario": "valid-empty",
+          "offset": 11,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 30
+        },
+        {
+          "round": 4,
+          "scenario": "same-task",
+          "offset": 11,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 4,
+          "scenario": "microtask",
+          "offset": 11,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 4,
+          "scenario": 1,
+          "offset": 11,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 4,
+          "scenario": 4,
+          "offset": 11,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 5,
+          "scenario": 16,
+          "offset": 1,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 31
+        },
+        {
+          "round": 5,
+          "scenario": 32,
+          "offset": 1,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 29
+        },
+        {
+          "round": 5,
+          "scenario": 64,
+          "offset": 1,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 23
+        },
+        {
+          "round": 5,
+          "scenario": 120,
+          "offset": 1,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 32
+        },
+        {
+          "round": 5,
+          "scenario": 250,
+          "offset": 1,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 17,
+          "gap": 19
+        },
+        {
+          "round": 5,
+          "scenario": "fixed",
+          "offset": 1,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 28
+        },
+        {
+          "round": 5,
+          "scenario": "valid-empty",
+          "offset": 1,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 25
+        },
+        {
+          "round": 5,
+          "scenario": "same-task",
+          "offset": 1,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 5,
+          "scenario": "microtask",
+          "offset": 1,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 5,
+          "scenario": 1,
+          "offset": 1,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 5,
+          "scenario": 4,
+          "offset": 1,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 5,
+          "scenario": 8,
+          "offset": 1,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": 32,
+          "offset": 8,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 25
+        },
+        {
+          "round": 6,
+          "scenario": 64,
+          "offset": 8,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 20
+        },
+        {
+          "round": 6,
+          "scenario": 120,
+          "offset": 8,
+          "actual": 122,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 24
+        },
+        {
+          "round": 6,
+          "scenario": 250,
+          "offset": 8,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 29
+        },
+        {
+          "round": 6,
+          "scenario": "fixed",
+          "offset": 8,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 24
+        },
+        {
+          "round": 6,
+          "scenario": "valid-empty",
+          "offset": 8,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 22
+        },
+        {
+          "round": 6,
+          "scenario": "same-task",
+          "offset": 8,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": "microtask",
+          "offset": 8,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 6,
+          "scenario": 1,
+          "offset": 8,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 6,
+          "scenario": 4,
+          "offset": 8,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 6,
+          "scenario": 8,
+          "offset": 8,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 6,
+          "scenario": 16,
+          "offset": 8,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": 64,
+          "offset": 15,
+          "actual": 75,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 29
+        },
+        {
+          "round": 7,
+          "scenario": 120,
+          "offset": 15,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 9,
+          "gap": 20
+        },
+        {
+          "round": 7,
+          "scenario": 250,
+          "offset": 15,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 25
+        },
+        {
+          "round": 7,
+          "scenario": "fixed",
+          "offset": 15,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 20
+        },
+        {
+          "round": 7,
+          "scenario": "valid-empty",
+          "offset": 15,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 32
+        },
+        {
+          "round": 7,
+          "scenario": "same-task",
+          "offset": 15,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": "microtask",
+          "offset": 15,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": 1,
+          "offset": 15,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": 4,
+          "offset": 15,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": 8,
+          "offset": 15,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 7,
+          "scenario": 16,
+          "offset": 15,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 7,
+          "scenario": 32,
+          "offset": 15,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 30
+        },
+        {
+          "round": 8,
+          "scenario": 120,
+          "offset": 5,
+          "actual": 122,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 22
+        },
+        {
+          "round": 8,
+          "scenario": 250,
+          "offset": 5,
+          "actual": 263,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 26
+        },
+        {
+          "round": 8,
+          "scenario": "fixed",
+          "offset": 5,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 23
+        },
+        {
+          "round": 8,
+          "scenario": "valid-empty",
+          "offset": 5,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 8,
+          "scenario": "same-task",
+          "offset": 5,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 30
+        },
+        {
+          "round": 8,
+          "scenario": "microtask",
+          "offset": 5,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 1,
+          "offset": 5,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 4,
+          "offset": 5,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 8,
+          "offset": 5,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 8,
+          "scenario": 16,
+          "offset": 5,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 8,
+          "scenario": 32,
+          "offset": 5,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 27
+        },
+        {
+          "round": 8,
+          "scenario": 64,
+          "offset": 5,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 23
+        },
+        {
+          "round": 9,
+          "scenario": 250,
+          "offset": 12,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 26
+        },
+        {
+          "round": 9,
+          "scenario": "fixed",
+          "offset": 12,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 23
+        },
+        {
+          "round": 9,
+          "scenario": "valid-empty",
+          "offset": 12,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 19
+        },
+        {
+          "round": 9,
+          "scenario": "same-task",
+          "offset": 12,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 31
+        },
+        {
+          "round": 9,
+          "scenario": "microtask",
+          "offset": 12,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 9,
+          "scenario": 1,
+          "offset": 12,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 9,
+          "scenario": 4,
+          "offset": 12,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 9,
+          "scenario": 8,
+          "offset": 12,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 9,
+          "scenario": 16,
+          "offset": 12,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 30
+        },
+        {
+          "round": 9,
+          "scenario": 32,
+          "offset": 12,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 29
+        },
+        {
+          "round": 9,
+          "scenario": 64,
+          "offset": 12,
+          "actual": 75,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 23
+        },
+        {
+          "round": 9,
+          "scenario": 120,
+          "offset": 12,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 10,
+          "scenario": "fixed",
+          "offset": 2,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 30
+        },
+        {
+          "round": 10,
+          "scenario": "valid-empty",
+          "offset": 2,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 26
+        },
+        {
+          "round": 10,
+          "scenario": "same-task",
+          "offset": 2,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 10,
+          "scenario": "microtask",
+          "offset": 2,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 10,
+          "scenario": 1,
+          "offset": 2,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 10,
+          "scenario": 4,
+          "offset": 2,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 31
+        },
+        {
+          "round": 10,
+          "scenario": 8,
+          "offset": 2,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 10,
+          "scenario": 16,
+          "offset": 2,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 10,
+          "scenario": 32,
+          "offset": 2,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 20
+        },
+        {
+          "round": 10,
+          "scenario": 64,
+          "offset": 2,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 30
+        },
+        {
+          "round": 10,
+          "scenario": 120,
+          "offset": 2,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 23
+        },
+        {
+          "round": 10,
+          "scenario": 250,
+          "offset": 2,
+          "actual": 265,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 30
+        },
+        {
+          "round": 11,
+          "scenario": "valid-empty",
+          "offset": 9,
+          "actual": 44,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 25
+        },
+        {
+          "round": 11,
+          "scenario": "same-task",
+          "offset": 9,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 11,
+          "scenario": "microtask",
+          "offset": 9,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 17
+        },
+        {
+          "round": 11,
+          "scenario": 1,
+          "offset": 9,
+          "actual": 17,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 11,
+          "scenario": 4,
+          "offset": 9,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 11,
+          "scenario": 8,
+          "offset": 9,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 11,
+          "scenario": 16,
+          "offset": 9,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 11,
+          "scenario": 32,
+          "offset": 9,
+          "actual": 47,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 21
+        },
+        {
+          "round": 11,
+          "scenario": 64,
+          "offset": 9,
+          "actual": 78,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 17
+        },
+        {
+          "round": 11,
+          "scenario": 120,
+          "offset": 9,
+          "actual": 123,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 23
+        },
+        {
+          "round": 11,
+          "scenario": 250,
+          "offset": 9,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 26
+        },
+        {
+          "round": 11,
+          "scenario": "fixed",
+          "offset": 9,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 21
+        },
+        {
+          "round": 12,
+          "scenario": "same-task",
+          "offset": 16,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 12,
+          "scenario": "microtask",
+          "offset": 16,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 12,
+          "scenario": 1,
+          "offset": 16,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 12,
+          "scenario": 4,
+          "offset": 16,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 12,
+          "scenario": 8,
+          "offset": 16,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 12,
+          "scenario": 16,
+          "offset": 16,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 30
+        },
+        {
+          "round": 12,
+          "scenario": 32,
+          "offset": 16,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 25
+        },
+        {
+          "round": 12,
+          "scenario": 64,
+          "offset": 16,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 20
+        },
+        {
+          "round": 12,
+          "scenario": 120,
+          "offset": 16,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 28
+        },
+        {
+          "round": 12,
+          "scenario": 250,
+          "offset": 16,
+          "actual": 264,
+          "frame": true,
+          "sample": true,
+          "frames": 17,
+          "gap": 32
+        },
+        {
+          "round": 12,
+          "scenario": "fixed",
+          "offset": 16,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 24
+        },
+        {
+          "round": 12,
+          "scenario": "valid-empty",
+          "offset": 16,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 19
+        },
+        {
+          "round": 13,
+          "scenario": "microtask",
+          "offset": 6,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 13,
+          "scenario": 1,
+          "offset": 6,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 13,
+          "scenario": 4,
+          "offset": 6,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 13,
+          "scenario": 8,
+          "offset": 6,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 13,
+          "scenario": 16,
+          "offset": 6,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 13,
+          "scenario": 32,
+          "offset": 6,
+          "actual": 47,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 31
+        },
+        {
+          "round": 13,
+          "scenario": 64,
+          "offset": 6,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 25
+        },
+        {
+          "round": 13,
+          "scenario": 120,
+          "offset": 6,
+          "actual": 127,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 22
+        },
+        {
+          "round": 13,
+          "scenario": 250,
+          "offset": 6,
+          "actual": 263,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 26
+        },
+        {
+          "round": 13,
+          "scenario": "fixed",
+          "offset": 6,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 21
+        },
+        {
+          "round": 13,
+          "scenario": "valid-empty",
+          "offset": 6,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 13,
+          "scenario": "same-task",
+          "offset": 6,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 14,
+          "scenario": 1,
+          "offset": 13,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 14,
+          "scenario": 4,
+          "offset": 13,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 14,
+          "scenario": 8,
+          "offset": 13,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 14,
+          "scenario": 16,
+          "offset": 13,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 14,
+          "scenario": 32,
+          "offset": 13,
+          "actual": 45,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 28
+        },
+        {
+          "round": 14,
+          "scenario": 64,
+          "offset": 13,
+          "actual": 75,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 22
+        },
+        {
+          "round": 14,
+          "scenario": 120,
+          "offset": 13,
+          "actual": 123,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 30
+        },
+        {
+          "round": 14,
+          "scenario": 250,
+          "offset": 13,
+          "actual": 261,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 20
+        },
+        {
+          "round": 14,
+          "scenario": "fixed",
+          "offset": 13,
+          "actual": 48,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 31
+        },
+        {
+          "round": 14,
+          "scenario": "valid-empty",
+          "offset": 13,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 28
+        },
+        {
+          "round": 14,
+          "scenario": "same-task",
+          "offset": 13,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 14,
+          "scenario": "microtask",
+          "offset": 13,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 4,
+          "offset": 3,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 8,
+          "offset": 3,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 16,
+          "offset": 3,
+          "actual": 32,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 32,
+          "offset": 3,
+          "actual": 45,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 26
+        },
+        {
+          "round": 15,
+          "scenario": 64,
+          "offset": 3,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 21
+        },
+        {
+          "round": 15,
+          "scenario": 120,
+          "offset": 3,
+          "actual": 125,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 29
+        },
+        {
+          "round": 15,
+          "scenario": 250,
+          "offset": 3,
+          "actual": 260,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 27
+        },
+        {
+          "round": 15,
+          "scenario": "fixed",
+          "offset": 3,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 22
+        },
+        {
+          "round": 15,
+          "scenario": "valid-empty",
+          "offset": 3,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 19
+        },
+        {
+          "round": 15,
+          "scenario": "same-task",
+          "offset": 3,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": "microtask",
+          "offset": 3,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 15,
+          "scenario": 1,
+          "offset": 3,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 17
+        },
+        {
+          "round": 16,
+          "scenario": 8,
+          "offset": 10,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 16,
+          "scenario": 16,
+          "offset": 10,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 16,
+          "scenario": 32,
+          "offset": 10,
+          "actual": 47,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 30
+        },
+        {
+          "round": 16,
+          "scenario": 64,
+          "offset": 10,
+          "actual": 75,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 23
+        },
+        {
+          "round": 16,
+          "scenario": 120,
+          "offset": 10,
+          "actual": 124,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 18
+        },
+        {
+          "round": 16,
+          "scenario": 250,
+          "offset": 10,
+          "actual": 261,
+          "frame": true,
+          "sample": true,
+          "frames": 15,
+          "gap": 24
+        },
+        {
+          "round": 16,
+          "scenario": "fixed",
+          "offset": 10,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 18
+        },
+        {
+          "round": 16,
+          "scenario": "valid-empty",
+          "offset": 10,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 30
+        },
+        {
+          "round": 16,
+          "scenario": "same-task",
+          "offset": 10,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 16,
+          "scenario": "microtask",
+          "offset": 10,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 16,
+          "scenario": 1,
+          "offset": 10,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 16,
+          "scenario": 4,
+          "offset": 10,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": 16,
+          "offset": 0,
+          "actual": 31,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 30
+        },
+        {
+          "round": 17,
+          "scenario": 32,
+          "offset": 0,
+          "actual": 45,
+          "frame": true,
+          "sample": true,
+          "frames": 3,
+          "gap": 25
+        },
+        {
+          "round": 17,
+          "scenario": 64,
+          "offset": 0,
+          "actual": 76,
+          "frame": true,
+          "sample": true,
+          "frames": 5,
+          "gap": 18
+        },
+        {
+          "round": 17,
+          "scenario": 120,
+          "offset": 0,
+          "actual": 122,
+          "frame": true,
+          "sample": true,
+          "frames": 8,
+          "gap": 25
+        },
+        {
+          "round": 17,
+          "scenario": 250,
+          "offset": 0,
+          "actual": 262,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 29
+        },
+        {
+          "round": 17,
+          "scenario": "fixed",
+          "offset": 0,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 24
+        },
+        {
+          "round": 17,
+          "scenario": "valid-empty",
+          "offset": 0,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 19
+        },
+        {
+          "round": 17,
+          "scenario": "same-task",
+          "offset": 0,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": "microtask",
+          "offset": 0,
+          "actual": 1,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": 1,
+          "offset": 0,
+          "actual": 14,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": 4,
+          "offset": 0,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 17,
+          "scenario": 8,
+          "offset": 0,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 18,
+          "scenario": 32,
+          "offset": 7,
+          "actual": 45,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 17
+        },
+        {
+          "round": 18,
+          "scenario": 64,
+          "offset": 7,
+          "actual": 77,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 27
+        },
+        {
+          "round": 18,
+          "scenario": 120,
+          "offset": 7,
+          "actual": 123,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 17
+        },
+        {
+          "round": 18,
+          "scenario": 250,
+          "offset": 7,
+          "actual": 261,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 22
+        },
+        {
+          "round": 18,
+          "scenario": "fixed",
+          "offset": 7,
+          "actual": 47,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 32
+        },
+        {
+          "round": 18,
+          "scenario": "valid-empty",
+          "offset": 7,
+          "actual": 46,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 27
+        },
+        {
+          "round": 18,
+          "scenario": "same-task",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 18,
+          "scenario": "microtask",
+          "offset": 7,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 18,
+          "scenario": 1,
+          "offset": 7,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 18,
+          "scenario": 4,
+          "offset": 7,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 30
+        },
+        {
+          "round": 18,
+          "scenario": 8,
+          "offset": 7,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 18,
+          "scenario": 16,
+          "offset": 7,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 19,
+          "scenario": 64,
+          "offset": 14,
+          "actual": 80,
+          "frame": true,
+          "sample": true,
+          "frames": 4,
+          "gap": 30
+        },
+        {
+          "round": 19,
+          "scenario": 120,
+          "offset": 14,
+          "actual": 122,
+          "frame": true,
+          "sample": true,
+          "frames": 7,
+          "gap": 19
+        },
+        {
+          "round": 19,
+          "scenario": 250,
+          "offset": 14,
+          "actual": 258,
+          "frame": true,
+          "sample": true,
+          "frames": 16,
+          "gap": 30
+        },
+        {
+          "round": 19,
+          "scenario": "fixed",
+          "offset": 14,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 24
+        },
+        {
+          "round": 19,
+          "scenario": "valid-empty",
+          "offset": 14,
+          "actual": 45,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 20
+        },
+        {
+          "round": 19,
+          "scenario": "same-task",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": false,
+          "frames": 0,
+          "gap": 16
+        },
+        {
+          "round": 19,
+          "scenario": "microtask",
+          "offset": 14,
+          "actual": 0,
+          "frame": false,
+          "sample": true,
+          "frames": 0,
+          "gap": 15
+        },
+        {
+          "round": 19,
+          "scenario": 1,
+          "offset": 14,
+          "actual": 16,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 19,
+          "scenario": 4,
+          "offset": 14,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 19,
+          "scenario": 8,
+          "offset": 14,
+          "actual": 15,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 16
+        },
+        {
+          "round": 19,
+          "scenario": 16,
+          "offset": 14,
+          "actual": 30,
+          "frame": true,
+          "sample": true,
+          "frames": 1,
+          "gap": 15
+        },
+        {
+          "round": 19,
+          "scenario": 32,
+          "offset": 14,
+          "actual": 46,
+          "frame": true,
+          "sample": true,
+          "frames": 2,
+          "gap": 28
+        }
+      ]
+    }
+  ]
+}

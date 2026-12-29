@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "name": "Payment",
+  "status": "passed",
+  "durationMs": 8.4,
+  "stats": {
+    "samples": 4,
+    "frames": 0,
+    "mutationBatches": 1,
+    "mutations": 1,
+    "events": 0,
+    "longestFrameGapMs": 8.3,
+    "hidden": false
+  },
+  "rules": [
+    {
+      "kind": "always",
+      "label": "Pay stays disabled during submission",
+      "severity": "error",
+      "minMs": 0,
+      "minFrames": 0,
+      "episodes": [],
+      "violations": 0,
+      "observations": 0,
+      "omitted": 0,
+      "steps": []
+    }
+  ],
+  "marks": [
+    {
+      "label": "Submitting",
+      "atMs": 2.3
+    }
+  ],
+  "notes": [
+    "No animation frame was sampled. Frame-based checks have limited coverage."
+  ],
+  "shadowDom": "open",
+  "trace": {
+    "id": "6fa364bc-701a-43fb-9d60-ce6696d9fb73",
+    "emitted": 0,
+    "skipped": 0,
+    "markers": []
+  }
+}

@@ -89,3 +89,22 @@ test('portable timeline escapes user labels and renders details offline', async 
   await expect(page.locator('.detail')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+test('live Shadow DOM switch moves the real application and exports its scope', async ({
+  page,
+}) => {
+  await page.setContent(html);
+  await expect(page.locator('#transition')).toHaveText('FAIL');
+  await page.getByLabel('Open Shadow DOM').check();
+  await page.locator('#delay').selectOption('120');
+  expect(await page.evaluate(() => document.querySelector('#empty'))).toBeNull();
+  await page.locator('#run').click();
+  await expect(page.locator('#transition')).toHaveText('FAIL');
+  const pending = page.waitForEvent('download');
+  await page.locator('#save').click();
+  expect(parseReport(readFileSync(await (await pending).path(), 'utf8')).shadowDom).toBe('open');
+  await page.getByRole('button', { name: 'Fixed search' }).click();
+  await page.locator('#run').click();
+  await expect(page.locator('#transition')).toHaveText('PASS');
+  await page.getByLabel('Open Shadow DOM').uncheck();
+  expect(await page.evaluate(() => document.querySelector('#empty') !== null)).toBe(true);
+});
