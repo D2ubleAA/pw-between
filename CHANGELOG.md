@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Use singular nouns for single counts in HTML and terminal report summaries.
+
 ## 0.1.0 — 2026-12-29
 
 Initial public preview.

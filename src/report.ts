@@ -91,6 +91,9 @@ function validate(r: Report) {
 export function parseReport(json: string): Report {
   return validate(JSON.parse(json.replace(/^\uFEFF/, '')) as Report);
 }
+function quantity(n: number, noun: string) {
+  return n + ' ' + noun + (n === 1 ? '' : 's');
+}
 const ms = (n: number) => n.toFixed(1) + ' ms';
 function safe(value: string) {
   return value.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, ' ');
@@ -98,7 +101,7 @@ function safe(value: string) {
 export function formatReport(report: Report) {
   const r = validate(report);
   const summary = [
-    `[pw-between] ${r.status.toUpperCase()}  ${safe(r.name)}  ·  ${ms(r.durationMs)}  ·  ${r.stats.frames} frames`,
+    `[pw-between] ${r.status.toUpperCase()}  ${safe(r.name)}  ·  ${ms(r.durationMs)}  ·  ${quantity(r.stats.frames, 'frame')}`,
   ];
   for (const rule of r.rules) {
     if (!rule.violations) continue;
@@ -106,7 +109,7 @@ export function formatReport(report: Report) {
     summary.push(
       `  ${rule.severity}  ${safe(rule.label)}  ×${rule.violations}` +
         (first
-          ? `  at +${ms(first.startMs)} for ~${ms(first.durationMs)} (${first.frames} frames, ${first.reason})`
+          ? `  at +${ms(first.startMs)} for ~${ms(first.durationMs)} (${quantity(first.frames, 'frame')}, ${first.reason})`
           : ''),
     );
   }
@@ -190,7 +193,7 @@ footer{font-size:13px;margin:26px 0}footer p{margin:6px 0}.note{border-left:3px 
 <body><main>
 <header><span class="logo"><strong>[·]</strong> pw-between</span><span class="status ${r.status}">${r.status}</span></header>
 <h1>${esc(r.name)}</h1>
-<p>${r.rules.length} rules · ${total} violations · ${r.stats.samples} samples · ${r.stats.mutations} DOM mutations</p>
+<p>${quantity(r.rules.length, 'rule')} · ${quantity(total, 'violation')} · ${quantity(r.stats.samples, 'sample')} · ${quantity(r.stats.mutations, 'DOM mutation')}</p>
 <div class="metrics">${metrics.map(([label, value]) => `<div>${label}<strong>${value}</strong></div>`).join('')}</div>
 <section><h2>Transition timeline</h2><div class="legend"><i style="background:#d94336"></i>Error <i style="background:#d9951f"></i>Warning <i class="ignored"></i>Below threshold <i style="background:#16715b"></i>Step</div></section>
 <p class="num">0 ms <span style="float:right">${ms(r.durationMs)}</span></p>

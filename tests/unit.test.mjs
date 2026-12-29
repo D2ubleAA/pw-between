@@ -169,6 +169,13 @@ for (const [name, mutate] of [
 test('accepts UTF-8 BOM, serializes and reads both outcomes', () => {
   for (const r of [valid, failure]) assert.deepEqual(parseReport('\uFEFF' + JSON.stringify(r)), r);
 });
+test('report summaries use singular and plural counts', () => {
+  const example = structuredClone(failure);
+  example.stats.mutations = 1;
+  assert.match(renderHtml(example), /1 rule · 1 violation · 6 samples · 1 DOM mutation<\/p>/);
+  assert.match(renderHtml(valid), /1 rule · 0 violations · 6 samples · 0 DOM mutations<\/p>/);
+  assert.match(formatReport(example), /4 frames[\s\S]+1 frame, predicate/);
+});
 test('reports include timing and preserve an inspectable error', () => {
   const err = new BetweenError(failure);
   assert.match(err.message, /Rule 1.*10\.0 ms.*25\.0 ms/);
