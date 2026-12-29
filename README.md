@@ -1,0 +1,161 @@
+# pw-between
+
+[![Tests](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml/badge.svg)](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/pw-between.svg)](https://www.npmjs.com/package/pw-between)
+[![MIT](https://img.shields.io/badge/license-MIT-18745b.svg)](https://github.com/D2ubleAA/pw-between/blob/main/LICENSE)
+
+**Catch the UI bugs that disappear before your next Playwright assertion.**
+
+A search flashes “No results found” while a request is pending. A moment later, 32 results appear. Your assertion passes. The user just saw two conflicting answers.
+
+`pw-between` watches a page or frame for the duration of a callback. Keep your final `expect` and add a rule for what must hold along the way.
+
+**[Try the live demo](https://d2ubleaa.github.io/pw-between/)** · [Inspect a real timeline](https://d2ubleaa.github.io/pw-between/example.html) · [Read the measurements](https://github.com/D2ubleAA/pw-between/blob/main/docs/MEASUREMENTS.md) · [API reference](https://github.com/D2ubleAA/pw-between/blob/main/docs/API.md)
+
+[![The final assertion passes, while the transition rule catches the empty state in a real Chromium run.](https://raw.githubusercontent.com/D2ubleAA/pw-between/main/docs/demo.png)](https://d2ubleaa.github.io/pw-between/)
+
+## Try it in a minute
+
+In an existing Playwright Test project, install the package and add a spec. The example runs entirely in memory. It deliberately reproduces a bug.
+
+```sh
+npm install --save-dev pw-between@0.1.0 @playwright/test
+npx playwright install chromium
+```
+
+```ts
+// tests/flash.spec.ts
+import { test, expect, neverVisible } from 'pw-between/test';
+
+test('search stays clear of false empty states', async ({ page, between }) => {
+  await page.setContent('<p id="empty" hidden>No results</p><output></output>');
+
+  await between(
+    {
+      name: 'Search',
+      rules: [neverVisible('#empty', { label: 'No empty state during search' })],
+    },
+    async () => {
+      await page.evaluate(async () => {
+        const empty = document.querySelector('#empty') as HTMLElement;
+        empty.hidden = false;
+        await new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+        empty.hidden = true;
+        document.querySelector('output')!.textContent = '32 results';
+      });
+
+      await expect(page.locator('output')).toHaveText('32 results');
+    },
+  );
+});
+```
+
+```sh
+npx playwright test tests/flash.spec.ts --reporter=html
+npx playwright show-report
+```
+
+The final assertion passes. The test fails with `BetweenError` because the empty state matched during the callback. Open the HTML attachment to see its timing. Remove `empty.hidden = false` and run the test again to see it pass. For a passing example with a simulated response, see [search.spec.ts](https://github.com/D2ubleAA/pw-between/blob/main/examples/search.spec.ts).
+
+## Guard a real search
+
+An empty response is legitimate. Scope the rule to the period when the app marks the search as busy. Keep the final assertion **inside** the callback. A click can finish long before the request does.
+
+```ts
+import { test, expect, attribute, neverVisible } from 'pw-between/test';
+
+test('filter products', async ({ page, between }) => {
+  // Use your project's baseURL and the selectors in your application.
+  await page.goto('/products');
+
+  await between(
+    {
+      name: 'Filter products',
+      rules: [
+        neverVisible('[data-testid="empty"]', {
+          when: attribute('#catalog', 'aria-busy', 'true'),
+          label: 'No empty state while loading',
+        }),
+      ],
+    },
+    async ({ mark }) => {
+      await page.getByRole('button', { name: 'Apply filters' }).click();
+      await mark('Filters applied');
+      await expect(page.getByTestId('result-count')).toHaveText('32 results');
+    },
+  );
+});
+```
+
+Use stable **native CSS selectors** for rules. Use Playwright locators as usual for actions and final assertions. Rules execute inside the document to avoid a protocol round trip for every sample.
+
+## More than a search flicker
+
+| What could go wrong?                         | Rule                                                                        |
+| -------------------------------------------- | --------------------------------------------------------------------------- |
+| The Pay button reactivates during submission | `always(disabled('#pay'), { when: attached('#pending') })`                  |
+| Focus escapes an open dialog                 | `always(focusedWithin('dialog[open]'), { when: attached('dialog[open]') })` |
+| A spinner and an empty state appear together | `never(allOf(visible('#spinner'), visible('#empty')))`                      |
+| An error appears and immediately clears      | `never(text('[role="alert"]', /failed/i))`                                  |
+| Two copies of the same modal get mounted     | `never(count('dialog[open]', 2, null))`                                     |
+| Success arrives before the pending state     | `sequence([attached('#pending'), attached('#success')], { strict: true })`  |
+
+Import the helpers you use from `pw-between` or `pw-between/test`. Add `severity: 'warning'` and `attach: 'always'` when evaluating a new rule. Tune `minMs` and `minFrames` only after inspecting the evidence.
+
+## Keep your existing test fixture
+
+The standalone entry point also supports plain Node scripts and custom Playwright fixtures. Pass `testInfo` to get attachments. Use `observe` to inspect a result without failing on violations, or `watch` for manual boundaries.
+
+```ts
+import { test, expect } from '@playwright/test';
+import { between, neverVisible } from 'pw-between';
+
+test('save without an error flash', async ({ page }, testInfo) => {
+  await page.goto('/settings');
+  await between(
+    page,
+    {
+      name: 'Save',
+      testInfo,
+      rules: [neverVisible('[role="alert"]')],
+    },
+    async () => {
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expect(page.getByText('Saved')).toBeVisible();
+    },
+  );
+});
+```
+
+## Inspect and share a run
+
+```sh
+npx pw-between demo -o demo.html
+npx pw-between report run.json -o timeline.html
+npx pw-between check run.json
+```
+
+The first command writes an interactive demo that works offline. Use its **JSON** button to save a report as `run.json`. The timeline is a self-contained HTML file. The check command exits with `0` for passing reports, `1` for a failure or incomplete observation and `2` for invalid input.
+
+The fixture attaches HTML and JSON to failed observations. To request a separate viewport PNG, set `capture: 'on-violation'`. Capture is asynchronous and may finish after a transient state has gone away. Screenshots are off by default. Choose labels and marks that are safe to share.
+
+## What counts as evidence?
+
+[Playwright's retrying assertions](https://playwright.dev/docs/test-assertions) wait for conditions to become true. A transition rule records what it sampled while your action and assertions ran.
+
+- A DOM mutation can expose a state too brief to reach the next frame.
+- Visibility rules require one matching animation frame by default. Frame callbacks run before paint. They cannot establish that pixels reached the display.
+- A synchronous change that reverses within one task can escape every sample. Full-document navigation interrupts observation. Use one watch per document.
+- In [720 controlled trials](https://github.com/D2ubleAA/pw-between/blob/main/docs/MEASUREMENTS.md), the frame rule caught all 240 cases with 32–250 ms requested delays and flagged none of the 120 controls. With a 1 ms requested delay it caught 3 of 20 Chromium cases. Browser scheduling and system load matter.
+
+## Compatibility and development
+
+Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. The package has no additional runtime dependencies.
+
+The compatibility suite pairs Playwright Test 1.56.1 with TypeScript 5.9.3 and Playwright Test 1.66.1 with TypeScript 6.0.3. TypeScript 6 rejects older declarations in `playwright-core@1.56.1` with TS1540. Upgrade Playwright when moving to TypeScript 6.
+
+[API and recipes](https://github.com/D2ubleAA/pw-between/blob/main/docs/API.md) · [Evidence and limitations](https://github.com/D2ubleAA/pw-between/blob/main/docs/EVIDENCE.md) · [Contributing](https://github.com/D2ubleAA/pw-between/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/D2ubleAA/pw-between/blob/main/CHANGELOG.md)
+
+MIT © [AlexGF](https://github.com/D2ubleAA). Independent community project.

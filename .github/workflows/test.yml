@@ -1,0 +1,62 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }} · ${{ matrix.suite }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 24
+            suite: full
+          - os: windows-latest
+            node: 22
+            suite: chromium
+          - os: ubuntu-latest
+            node: 20
+            suite: playwright-1.56.1
+          - os: ubuntu-latest
+            node: 26
+            suite: chromium
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - if: matrix.suite == 'full'
+        run: npm run format:check
+      - if: matrix.suite == 'playwright-1.56.1'
+        run: npm install --ignore-scripts --no-save @playwright/test@1.56.1 typescript@5.9.3
+      - if: matrix.suite == 'full'
+        run: npx playwright install --with-deps chromium --only-shell firefox webkit
+      - if: matrix.suite != 'full'
+        run: npx playwright install --with-deps chromium --only-shell
+      - if: matrix.suite == 'full'
+        run: npm test
+      - if: matrix.suite != 'full'
+        run: |
+          npm run build
+          npm run check
+          npm run test:unit
+          npx playwright test --project=chromium
+      - run: npm run test:pack
+      - if: matrix.suite == 'full'
+        run: npm run demo
+      - if: matrix.suite == 'full'
+        run: npm audit --audit-level=high
