@@ -55,7 +55,11 @@ interface Hit {
  * intervals. Never join actions from another stream or infer missing markers.
  */
 async function readArchive(path: string, wanted: Set<string>) {
-  const { openPromise } = await import('yauzl');
+  const { openPromise } = await import('yauzl').catch(() => {
+    throw new Error(
+      'ZIP trace correlation requires the optional reader. Run npm install -D yauzl@^3.4.0',
+    );
+  });
   const zip = await openPromise(path, { autoClose: false, strictFileNames: true });
   const found = new Map<string, Hit | null>();
   let streams = 0;

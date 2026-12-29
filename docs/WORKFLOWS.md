@@ -49,6 +49,8 @@ Use the [self-contained component test](https://github.com/D2ubleAA/pw-between/b
 npx playwright test tests/components.spec.ts --trace on --workers=1
 ```
 
+Install the optional ZIP reader with `npm install --save-dev yauzl@^3.4.0` before using the trace command or `correlateTrace`.
+
 The example uses `observe({ trace: true, ... }, action)` and `info.outputPath('run.json')`. Find `run.json` and `trace.zip` under the same test attempt in `test-results`. Change into that directory and run the following commands, or pass their full paths from the project root.
 
 ```sh

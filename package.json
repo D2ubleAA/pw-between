@@ -1,6 +1,6 @@
 {
   "name": "pw-between",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Catch fleeting UI regressions between Playwright assertions. Check transitions, inspect an offline timeline and attach evidence to failed tests.",
   "keywords": [
     "playwright",
@@ -18,7 +18,7 @@
     "trace-viewer",
     "ci"
   ],
-  "license": "MIT",
+  "license": "ISC",
   "author": "AlexGF (https://github.com/D2ubleAA)",
   "repository": {
     "type": "git",
@@ -95,7 +95,8 @@
     "format:check": "prettier --check src tests scripts demo examples *.ts docs/*.md *.md"
   },
   "peerDependencies": {
-    "@playwright/test": ">=1.56.1 <2"
+    "@playwright/test": ">=1.56.1 <2",
+    "yauzl": "^3.4.0"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
@@ -103,7 +104,12 @@
     "@types/yauzl": "3.4.0",
     "esbuild": "0.28.2",
     "prettier": "3.10.3",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "yauzl": "3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "yauzl": {
+      "optional": true
+    }
   }
 }

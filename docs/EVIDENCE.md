@@ -48,6 +48,6 @@ Version 0.2.0 keeps schema version 1. An observation can also include `shadowDom
 
 ## Sharing artifacts
 
-The default report excludes selectors, element text, page URLs and screenshots. Names, labels and marks are included. Keep credentials, account names and private input out of those fields. Screenshots are opt-in and capture the page viewport, even for an observation targeting a frame. The first qualifying episode starts an asynchronous request. The captured image may show a later state. Review artifacts before sharing and apply your CI retention policy.
+The default report excludes selectors, element text, page URLs and screenshots. Names, labels and marks are included. Keep credentials, account names and private input out of those fields. Screenshots are opt-in and capture the page viewport, even for an observation targeting a frame. For screenshots, `mask: [page.locator('[data-private]')]` covers matching elements. Use stable locators. A missing match suppresses capture, but moving content can change between the check and the PNG. Masks have no effect on separate Playwright videos or traces. The first qualifying episode starts an asynchronous request. The captured image may show a later state. Review artifacts before sharing and apply your CI retention policy.
 
 The offline timeline contains no scripts. The interactive demo runs local JavaScript and can export its report. Playwright traces, videos and screenshots from your own test runner have independent settings.

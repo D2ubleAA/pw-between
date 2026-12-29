@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, chmodSync, rmSync } from 'node:fs';
 
 mkdirSync('dist', { recursive: true });
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], {
@@ -13,21 +13,10 @@ for (const name of readdirSync('dist').filter((name) => name.endsWith('.d.ts')))
     dts.replaceAll(".js'", ".cjs'").replaceAll('.js"', '.cjs"'),
   );
 }
-// Load the ZIP reader only for correlateTrace. Bundle its MIT notices alongside it.
-await build({
-  entryPoints: ['yauzl'],
-  outfile: 'dist/zip.cjs',
-  format: 'cjs',
-  platform: 'node',
-  bundle: true,
-  target: 'node20',
-});
-writeFileSync(
-  'dist/THIRD-PARTY-NOTICES.txt',
-  ['yauzl', 'pend']
-    .map((name) => name + '\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'))
-    .join('\n\n'),
-);
+// Remove the two obsolete build outputs left by pre-0.3 checkouts.
+for (const name of ['zip.cjs', 'THIRD-PARTY-NOTICES.txt']) {
+  rmSync('dist/' + name, { force: true });
+}
 for (const format of ['esm', 'cjs']) {
   await build({
     entryPoints:
@@ -45,7 +34,6 @@ for (const format of ['esm', 'cjs']) {
       {
         name: 'share-entry',
         setup(builder) {
-          builder.onResolve({ filter: /^yauzl$/ }, () => ({ path: './zip.cjs', external: true }));
           builder.onResolve({ filter: /^\.\/index\.js$/ }, () => ({
             path: format === 'esm' ? './index.js' : './index.cjs',
             external: true,

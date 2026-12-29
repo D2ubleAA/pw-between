@@ -1,4 +1,4 @@
-import type { Frame, Page, TestInfo } from '@playwright/test';
+import type { Frame, Locator, Page, TestInfo } from '@playwright/test';
 
 export type Target = Page | Frame;
 export type Condition =
@@ -110,6 +110,8 @@ export interface Options {
   /** Reject a run with no animation frames, or a gap longer than this budget. */
   maxFrameGapMs?: number;
   capture?: 'off' | 'on-violation';
+  /** Mask every match in the optional viewport PNG. A missing target cancels capture. */
+  mask?: readonly Locator[];
   testInfo?: Pick<TestInfo, 'attach'>;
   attach?: 'always' | 'failure' | 'never';
   onReport?: (observation: Observation) => void | Promise<void>;

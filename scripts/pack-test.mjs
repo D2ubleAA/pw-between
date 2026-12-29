@@ -43,8 +43,6 @@ for (const required of [
   'dist/test.cjs',
   'dist/demo.html',
   'dist/cli.js',
-  'dist/zip.cjs',
-  'dist/THIRD-PARTY-NOTICES.txt',
   'LICENSE',
   'CHANGELOG.md',
   'README.md',
@@ -55,6 +53,8 @@ for (const required of [
   assert(names.includes(required), 'Missing ' + required);
 }
 
+assert(!names.includes('dist/zip.cjs'));
+assert(!names.includes('dist/THIRD-PARTY-NOTICES.txt'));
 const dir = mkdtempSync(join(tmpdir(), 'between clean install '));
 const install =
   process.env.FROM_REGISTRY === '1' ? 'pw-between@' + tar.version : join(dest, tar.filename);
@@ -112,7 +112,7 @@ import * as next from 'pw-between';
 import {test, expect} from '@playwright/test';
 import type {Options as BeforeOptions, Report as BeforeReport} from 'previous';
 
-test('0.1.0 and 0.2.0 interoperate on unchanged tests',async({page})=>{
+test('0.1.0 and the candidate interoperate on unchanged tests',async({page})=>{
   const legacy:BeforeOptions={name:'Search',rules:[
     previous.neverVisible('#bad',{minFrames:0}),
     previous.always(previous.disabled('button')),
@@ -173,6 +173,14 @@ test('0.1.0 and 0.2.0 interoperate on unchanged tests',async({page})=>{
   assert(folder, 'Missing component report');
   const report = join(results, folder, 'run.json');
   const zip = join(results, folder, 'trace.zip');
+  const missingReader = spawnSync(
+    process.execPath,
+    ['node_modules/pw-between/dist/cli.js', 'trace', report, zip],
+    { cwd: dir, encoding: 'utf8' },
+  );
+  assert.equal(missingReader.status, 2, missingReader.stdout);
+  assert.match(missingReader.stderr, /npm install -D yauzl/);
+  run(dir, npm, 'install', '--ignore-scripts', '--no-fund', '--no-audit', 'yauzl@3.4.0');
   run(dir, 'node_modules/pw-between/dist/cli.js', 'trace', report, zip, '-o', 'matched.json');
   const matched = JSON.parse(readFileSync(join(dir, 'matched.json'), 'utf8'));
   assert.equal(matched.status, 'matched');

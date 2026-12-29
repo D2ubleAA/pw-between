@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-29
+
+- Mask selected locators in optional screenshots. Install yauzl separately for ZIP trace correlation. The main entry points work without the ZIP reader.
+- Adopt ISC for this release and standardize the README badges.
+
 ## 0.2.0 — 2026-12-29
 
 ### Added

@@ -76,6 +76,7 @@ Always stop a manual watch. Repeated stops share one result. Marks after stop re
 | `testInfo`      | Unset        | Object providing Playwright's [attach](https://playwright.dev/docs/api/class-testinfo#test-info-attach) method. Supplied by the fixtures.              |
 | `attach`        | `'failure'`  | Attach JSON and HTML for failed or incomplete observations, including thrown actions. Choose `'always'` or `'never'` to override. Requires `testInfo`. |
 | `capture`       | `'off'`      | `'on-violation'` requests one viewport PNG on the first qualifying episode, including warnings. Attachments follow `attach`.                           |
+| `mask`          | `[]`         | Playwright locators on the observed page. All matches are masked in the optional screenshot. A missing target or a capture error omits the PNG.        |
 | `onReport`      | Unset        | Awaited callback receiving `{ report, screenshot? }` after any attachments. Useful outside Playwright Test.                                            |
 
 Names, labels and marks require non-blank strings of at most 240 UTF-16 code units. Use safe display names as they are part of the output.

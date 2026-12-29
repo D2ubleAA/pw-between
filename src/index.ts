@@ -107,6 +107,13 @@ async function start(target: Target, options: Options) {
   if (options.trace) config.traceId = randomUUID();
   const frame: Frame = 'mainFrame' in target ? target.mainFrame() : target;
   const page: Page = frame.page();
+  if (
+    options.mask !== undefined &&
+    (!Array.isArray(options.mask) || !options.mask.every((locator) => locator?.page?.() === page))
+  ) {
+    throw new TypeError('pw-between: mask must contain locators for the observed page');
+  }
+  const mask = [...(options.mask ?? [])];
   const handle = await frame.evaluateHandle(install, config);
 
   // One outstanding notification per watch. A sample is never delayed by a Node round trip.
@@ -117,7 +124,11 @@ async function start(target: Target, options: Options) {
           .then(async (requestedAtMs) => {
             if (requestedAtMs === null) return;
             try {
-              const screenshot = await page.screenshot({ type: 'png', timeout: 3000 });
+              // Never retry with an unmasked screenshot if a requested target is missing.
+              for (const locator of mask) {
+                if (!(await locator.count())) throw new Error('Missing mask target');
+              }
+              const screenshot = await page.screenshot({ type: 'png', timeout: 3000, mask });
               const completedAtMs = await handle.evaluate((probe) => probe.now()).catch(() => null);
               return {
                 screenshot,

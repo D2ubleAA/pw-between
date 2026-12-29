@@ -225,3 +225,41 @@ test('error report is inspectable and keeps the first threshold crossing', async
   expect(err.message).toContain('Keep main');
   expect(parseReport(JSON.stringify(err.report))).toEqual(err.report);
 });
+
+test('masks sensitive regions in the PNG without putting locators in the report', async ({
+  page,
+}) => {
+  await page.setContent(
+    '<section id="private-account" style="position:fixed;inset:0 auto auto 0;width:120px;height:110px;background:red">Customer</section><div id=flag>Bad state</div>',
+  );
+  const session = await watch(page, {
+    ...config,
+    capture: 'on-violation',
+    mask: [page.locator('#private-account')],
+  });
+  await tick(page);
+  const { report, screenshot } = await session.stop();
+  expect(report.capture?.outcome).toBe('saved');
+  expect(JSON.stringify(report)).not.toContain('private-account');
+  const pixel = await page.evaluate(async (data) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + data;
+    await img.decode();
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    ctx.drawImage(img, 0, 0);
+    return Array.from(ctx.getImageData(30, 30, 1, 1).data);
+  }, screenshot!.toString('base64'));
+  expect(pixel).toEqual([255, 0, 255, 255]);
+});
+test('a missing mask target suppresses the PNG', async ({ page }) => {
+  await page.setContent('<div id=flag>Flag</div>');
+  const session = await watch(page, {
+    ...config,
+    capture: 'on-violation',
+    mask: [page.locator('#missing')],
+  });
+  await tick(page);
+  const result = await session.stop();
+  expect(result.report.capture?.outcome).toBe('unavailable');
+  expect(result.screenshot).toBeUndefined();
+});

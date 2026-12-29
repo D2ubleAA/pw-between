@@ -1,8 +1,9 @@
 # pw-between
 
-[![Tests](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml/badge.svg)](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml)
-[![npm](https://img.shields.io/npm/v/pw-between.svg)](https://www.npmjs.com/package/pw-between)
-[![MIT](https://img.shields.io/badge/license-MIT-18745b.svg)](https://github.com/D2ubleAA/pw-between/blob/main/LICENSE)
+[![Version](https://img.shields.io/npm/v/pw-between.svg?label=version&color=2563eb)](https://www.npmjs.com/package/pw-between)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/pw-between.svg?label=downloads&color=0f766e)](https://www.npmjs.com/package/pw-between)
+[![Tests](https://img.shields.io/github/actions/workflow/status/D2ubleAA/pw-between/test.yml?branch=main&label=tests)](https://github.com/D2ubleAA/pw-between/actions/workflows/test.yml)
+[![ISC license](https://img.shields.io/npm/l/pw-between.svg?label=license&color=6554c0)](https://github.com/D2ubleAA/pw-between/blob/main/LICENSE)
 
 **Catch the UI bugs that disappear before your next Playwright assertion.**
 
@@ -21,7 +22,7 @@ A search flashes “No results found” while a request is pending. A moment lat
 In an existing Playwright Test project, install the package and add a spec. The example runs entirely in memory. It deliberately reproduces a bug.
 
 ```sh
-npm install --save-dev pw-between@0.2.0 @playwright/test
+npm install --save-dev pw-between@0.3.0 @playwright/test
 npx playwright install chromium
 ```
 
@@ -138,6 +139,7 @@ Set `shadowDom: 'open'` to include nested open roots and `trace: true` to add an
 The [runnable component example](https://github.com/D2ubleAA/pw-between/blob/main/examples/components.spec.ts) writes `run.json` alongside the runner's `trace.zip` when you run it with `--trace on`. Use the paths to those artifacts in the next command.
 
 ```sh
+npm install --save-dev yauzl@^3.4.0
 npx pw-between trace run.json trace.zip -o matched.html
 npx playwright show-trace trace.zip
 ```
@@ -167,7 +169,7 @@ npx pw-between check run.json
 
 The first command writes an interactive demo that works offline. Use its **JSON** button to save a report as `run.json`. The timeline is a self-contained HTML file. The check command exits with `0` for passing reports, `1` for a failure or incomplete observation and `2` for invalid input.
 
-The fixture attaches HTML and JSON to failed observations. To request a separate viewport PNG, set `capture: 'on-violation'`. Capture is asynchronous and may finish after a transient state has gone away. Screenshots are off by default. Choose labels and marks that are safe to share.
+The fixture attaches HTML and JSON to failed observations. To request a separate viewport PNG, set `capture: 'on-violation'`. Capture is asynchronous and may finish after a transient state has gone away. Screenshots are off by default. Pass `mask: [page.locator('[data-private]')]` to cover matching regions. A missing target cancels that capture. Review the image before sharing. Choose labels and marks that are safe to share.
 
 ## What counts as evidence?
 
@@ -181,12 +183,12 @@ The fixture attaches HTML and JSON to failed observations. To request a separate
 
 ## Compatibility and development
 
-Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. No extra runtime packages are installed. The ZIP reader is bundled with its license notices and loaded only for trace correlation.
+Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. No extra runtime packages are installed. Starting with 0.3.0, install the optional peer `yauzl@^3.4.0` to read Playwright trace ZIPs. Recording trace markers and comparing reports work without it.
 
 **Upgrading from 0.1.0** · Existing imports, default selectors, fixtures, CLI commands and schema version 1 reports remain supported. Start a fresh baseline when you opt into a different observation scope. Keep labels stable within a baseline.
 
-The compatibility suite pairs Playwright Test 1.56.1 with TypeScript 5.9.3 and Playwright Test 1.66.1 with TypeScript 6.0.3. TypeScript 6 rejects older declarations in `playwright-core@1.56.1` with TS1540. Upgrade Playwright when moving to TypeScript 6.
+The compatibility suite pairs Playwright Test 1.56.1 with TypeScript 5.9.3 and Playwright Test 1.66.1 with TypeScript 7.1.2. TypeScript 6 rejects older declarations in `playwright-core@1.56.1` with TS1540. Upgrade Playwright when moving to TypeScript 6.
 
 [API and recipes](https://github.com/D2ubleAA/pw-between/blob/main/docs/API.md) · [Evidence and limitations](https://github.com/D2ubleAA/pw-between/blob/main/docs/EVIDENCE.md) · [Contributing](https://github.com/D2ubleAA/pw-between/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/D2ubleAA/pw-between/blob/main/CHANGELOG.md)
 
-MIT © [AlexGF](https://github.com/D2ubleAA). Independent community project.
+ISC © [AlexGF](https://github.com/D2ubleAA). Independent community project.
