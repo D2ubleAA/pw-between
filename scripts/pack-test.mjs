@@ -68,14 +68,31 @@ try {
       scripts: { try: 'pw-between demo' },
     }),
   );
+  const installArgs = ['install', '--ignore-scripts', '--no-fund', '--no-audit'];
+  run(dir, npm, ...installArgs, install);
+  assert.deepEqual(
+    readdirSync(join(dir, 'node_modules')).filter((name) => !name.startsWith('.')),
+    ['pw-between'],
+  );
+  run(dir, npm, 'run', 'try');
+  assert(existsSync(join(dir, 'demo.html')));
+  run(
+    dir,
+    '--no-global-search-paths',
+    '--input-type=module',
+    '-e',
+    `import { parseReport } from 'pw-between';
+     import { createRequire } from 'node:module';
+     import assert from 'node:assert/strict';
+     assert.equal(typeof parseReport, 'function');
+     assert.equal(typeof createRequire(import.meta.url)('pw-between').compareReports, 'function');`,
+  );
+  console.log('Verified the standalone CLI and both entry points without Playwright or yauzl.');
+
   run(
     dir,
     npm,
-    'install',
-    '--ignore-scripts',
-    '--no-fund',
-    '--no-audit',
-    install,
+    ...installArgs,
     '@playwright/test@' + version,
     '@types/node@22',
     'previous@npm:pw-between@0.1.0',
@@ -85,8 +102,6 @@ try {
     JSON.parse(readFileSync(join(dir, 'node_modules/pw-between/package.json'), 'utf8')).version,
     tar.version,
   );
-  run(dir, npm, 'run', 'try');
-  assert(existsSync(join(dir, 'demo.html')));
   const code = `import { test, expect, neverVisible } from 'pw-between/test';
 import { watch, BetweenError } from 'pw-between';
 test('installed fixture',async({page,between},info)=>{

@@ -183,7 +183,9 @@ The fixture attaches HTML and JSON to failed observations. To request a separate
 
 ## Compatibility and development
 
-Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit. Playwright Test is a peer dependency. No extra runtime packages are installed. Starting with 0.3.0, install the optional peer `yauzl@^3.4.0` to read Playwright trace ZIPs. Recording trace markers and comparing reports work without it.
+Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit.
+
+In the unreleased version, the CLI can generate a demo, read reports and compare runs with Node alone. Install `@playwright/test` for browser tests, the `pw-between/test` fixture and Playwright types. Only trace ZIPs need `yauzl@^3.4.0`. Recording trace markers works without it.
 
 **Upgrading from 0.1.0** · Existing imports, default selectors, fixtures, CLI commands and schema version 1 reports remain supported. Start a fresh baseline when you opt into a different observation scope. Keep labels stable within a baseline.
 

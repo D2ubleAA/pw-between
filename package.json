@@ -108,6 +108,9 @@
     "yauzl": "3.4.0"
   },
   "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
     "yauzl": {
       "optional": true
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Make `@playwright/test` an optional peer so npm can install the standalone report CLI without downloading Playwright.
+
 ## 0.3.0 — 2026-12-29
 
 - Mask selected locators in optional screenshots. Install yauzl separately for ZIP trace correlation. The main entry points work without the ZIP reader.
