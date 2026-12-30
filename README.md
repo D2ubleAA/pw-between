@@ -15,14 +15,14 @@ A search flashes “No results found” while a request is pending. A moment lat
 
 [![The final assertion passes, while the transition rule catches the empty state in a real Chromium run.](https://raw.githubusercontent.com/D2ubleAA/pw-between/main/docs/demo.png)](https://d2ubleaa.github.io/pw-between/)
 
-**New in 0.2.0** · [Run inside Shadow DOM](https://d2ubleaa.github.io/pw-between/?shadow) · [Match violations to a Playwright trace](https://d2ubleaa.github.io/pw-between/trace.html) · [Compare CI runs](https://d2ubleaa.github.io/pw-between/comparison.html)
+[Run inside Shadow DOM](https://d2ubleaa.github.io/pw-between/?shadow) · [Match violations to a Playwright trace](https://d2ubleaa.github.io/pw-between/trace.html) · [Compare CI runs](https://d2ubleaa.github.io/pw-between/comparison.html)
 
 ## Try it in a minute
 
 In an existing Playwright Test project, install the package and add a spec. The example runs entirely in memory. It deliberately reproduces a bug.
 
 ```sh
-npm install --save-dev pw-between@0.3.0 @playwright/test
+npm install --save-dev pw-between @playwright/test
 npx playwright install chromium
 ```
 
@@ -185,7 +185,7 @@ The fixture attaches HTML and JSON to failed observations. To request a separate
 
 Node.js 20+ · Playwright Test 1.56.1 through 1.x · ESM and CommonJS · TypeScript declarations · Chromium, Firefox and WebKit.
 
-In the unreleased version, the CLI can generate a demo, read reports and compare runs with Node alone. Install `@playwright/test` for browser tests, the `pw-between/test` fixture and Playwright types. Only trace ZIPs need `yauzl@^3.4.0`. Recording trace markers works without it.
+Starting with 0.4.0, you can install the CLI without Playwright. Generate a demo, read reports and compare runs with Node alone. Install `@playwright/test` for browser tests, the `pw-between/test` fixture and Playwright types. Only trace ZIPs need `yauzl@^3.4.0`. Recording trace markers works without it.
 
 **Upgrading from 0.1.0** · Existing imports, default selectors, fixtures, CLI commands and schema version 1 reports remain supported. Start a fresh baseline when you opt into a different observation scope. Keep labels stable within a baseline.
 

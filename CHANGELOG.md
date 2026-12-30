@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Make `@playwright/test` an optional peer so npm can install the standalone report CLI without downloading Playwright.
 
