@@ -194,3 +194,9 @@ The compatibility suite pairs Playwright Test 1.56.1 with TypeScript 5.9.3 and P
 [API and recipes](https://github.com/D2ubleAA/pw-between/blob/main/docs/API.md) · [Evidence and limitations](https://github.com/D2ubleAA/pw-between/blob/main/docs/EVIDENCE.md) · [Contributing](https://github.com/D2ubleAA/pw-between/blob/main/CONTRIBUTING.md) · [Changelog](https://github.com/D2ubleAA/pw-between/blob/main/CHANGELOG.md)
 
 ISC © [AlexGF](https://github.com/D2ubleAA). Independent community project.
+
+---
+
+Finally caught that flicker? You can buy me a coffee. ☕
+
+[![Sponsor Alex on GitHub](https://raw.githubusercontent.com/D2ubleAA/D2ubleAA/main/assets/sponsor.svg)](https://github.com/sponsors/D2ubleAA)

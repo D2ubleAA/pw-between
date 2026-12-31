@@ -1,7 +1,8 @@
 {
   "name": "pw-between",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Catch fleeting UI regressions between Playwright assertions. Check transitions, inspect an offline timeline and attach evidence to failed tests.",
+  "funding": "https://github.com/sponsors/D2ubleAA",
   "keywords": [
     "playwright",
     "playwright-test",
